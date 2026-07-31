@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/moodlesupport/db" VERSION="20251209" COMMENT="Moodle Support plugin tables">
+  <TABLES>
+    <TABLE NAME="local_moodlesupport_sections" COMMENT="Support content sections">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="sectionkey" TYPE="char" LENGTH="50" NOTNULL="true" COMMENT="Unique section identifier"/>
+        <FIELD NAME="heading" TYPE="char" LENGTH="255" NOTNULL="true" COMMENT="Section heading"/>
+        <FIELD NAME="description" TYPE="text" NOTNULL="false" COMMENT="Section description"/>
+        <FIELD NAME="icon" TYPE="char" LENGTH="50" NOTNULL="false" COMMENT="Icon class for section"/>
+        <FIELD NAME="weight" TYPE="int" LENGTH="5" NOTNULL="true" DEFAULT="0" COMMENT="Display order"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="sectionkey_unique" UNIQUE="true" FIELDS="sectionkey"/>
+        <INDEX NAME="weight" UNIQUE="false" FIELDS="weight"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="local_moodlesupport_tasks" COMMENT="Individual support tasks/links">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="sectionid" TYPE="int" LENGTH="10" NOTNULL="true" COMMENT="FK to sections table"/>
+        <FIELD NAME="taskkey" TYPE="char" LENGTH="100" NOTNULL="true" COMMENT="Unique task identifier"/>
+        <FIELD NAME="title" TYPE="char" LENGTH="255" NOTNULL="true" COMMENT="Task title"/>
+        <FIELD NAME="description" TYPE="text" NOTNULL="false" COMMENT="Task description"/>
+        <FIELD NAME="moodlepath" TYPE="char" LENGTH="255" NOTNULL="true" COMMENT="Relative path in Moodle e.g. /admin/user.php"/>
+        <FIELD NAME="docsurl" TYPE="char" LENGTH="500" NOTNULL="false" COMMENT="Link to Moodle documentation"/>
+        <FIELD NAME="icon" TYPE="char" LENGTH="50" NOTNULL="false" COMMENT="Icon for this task"/>
+        <FIELD NAME="weight" TYPE="int" LENGTH="5" NOTNULL="true" DEFAULT="0" COMMENT="Display order within section"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="sectionid" TYPE="foreign" FIELDS="sectionid" REFTABLE="local_moodlesupport_sections" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="taskkey_unique" UNIQUE="true" FIELDS="taskkey"/>
+        <INDEX NAME="sectionid_weight" UNIQUE="false" FIELDS="sectionid,weight"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="local_moodlesupport_meta" COMMENT="Plugin metadata and generation status">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="metakey" TYPE="char" LENGTH="50" NOTNULL="true"/>
+        <FIELD NAME="metavalue" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="metakey_unique" UNIQUE="true" FIELDS="metakey"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="local_moodlesupport_credits" COMMENT="Credit consumption log">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="taskkey" TYPE="char" LENGTH="100" NOTNULL="true"/>
+        <FIELD NAME="moodlepath" TYPE="char" LENGTH="255" NOTNULL="true"/>
+        <FIELD NAME="credits" TYPE="int" LENGTH="5" NOTNULL="true" DEFAULT="1"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="userid_time" UNIQUE="false" FIELDS="userid,timecreated"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>

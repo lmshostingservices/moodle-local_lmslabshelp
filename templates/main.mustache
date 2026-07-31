@@ -1,0 +1,1586 @@
+{{!
+    AI Moodle Support - Main Template
+    v1.60.0 - Added AI Dashboard Block and Quick Links to plugin list (11 plugins total)
+}}
+<div class="local-moodlesupport" 
+     data-sitebase="{{sitebase}}" 
+     data-sesskey="{{sesskey}}" 
+     data-ajaxurl="{{ajaxurl}}"
+     data-adminpaths="{{adminpaths}}"
+     data-credits="{{creditsraw}}"
+     data-userroletype="{{userroletype}}"
+     data-moodleversionraw="{{moodleversionraw}}"
+     data-docsbaseurl="{{docsbaseurl}}"
+     data-pixurl="{{pixurl}}">
+    
+    {{! Header with Role and Version Badges }}
+    <div class="lms-header">
+        <div class="lms-header-top">
+            <h1>{{#str}}pluginname, local_moodlesupport{{/str}}</h1>
+            <div class="lms-header-badges">
+                <span class="lms-badge lms-badge-role {{#isadmin}}lms-badge-admin{{/isadmin}}{{#isteacher}}lms-badge-teacher{{/isteacher}}{{#isstudent}}lms-badge-student{{/isstudent}}">
+                    {{#isadmin}}&#128081;{{/isadmin}}{{#isteacher}}&#128218;{{/isteacher}}{{#isstudent}}&#127891;{{/isstudent}}{{^isadmin}}{{^isteacher}}{{^isstudent}}&#128100;{{/isstudent}}{{/isteacher}}{{/isadmin}}
+                    {{userrole}}
+                </span>
+                <span class="lms-badge lms-badge-version">
+                    &#9881; {{moodleversion}}
+                </span>
+            </div>
+        </div>
+        <p>AI-powered help and documentation for your Moodle plugins</p>
+    </div>
+
+    {{! Credits Bar }}
+    <div class="lms-credits-bar">
+        <div class="lms-credits-info">
+            <div class="lms-credits-icon">&#9733;</div>
+            <div class="lms-credits-text">
+                <span class="lms-credits-label">Available Credits</span>
+                <span class="lms-credits-value" id="lms-credits-display">{{credits}}</span>
+            </div>
+        </div>
+        <a href="{{purchaseurl}}" class="lms-purchase-btn" target="_blank">
+            &#43; Purchase Credits
+        </a>
+    </div>
+
+    {{! AI Search Section }}
+    <div class="lms-ai-search-section">
+        <h2 class="lms-section-title">Ask AI for Help</h2>
+        <p class="lms-section-desc">Ask any question about Moodle. Get step-by-step instructions with links to your site.</p>
+        
+        {{! Language Selector }}
+        <div class="lms-language-row">
+            <label for="lms-language-select" class="lms-language-label">Response Language:</label>
+            <select id="lms-language-select" class="lms-language-select" {{^hascredentials}}disabled{{/hascredentials}}>
+                <option value="en">English</option>
+                <option value="en-AU">English (Australia)</option>
+                <option value="en-US">English (United States)</option>
+                <option value="en-GB">English (United Kingdom)</option>
+                <option value="en-NZ">English (New Zealand)</option>
+                <option value="en-CA">English (Canada)</option>
+                <option value="en-ZA">English (South Africa)</option>
+                <option value="en-IE">English (Ireland)</option>
+                <option value="es">Español (Spanish)</option>
+                <option value="fr">Français (French)</option>
+                <option value="de">Deutsch (German)</option>
+                <option value="it">Italiano (Italian)</option>
+                <option value="pt">Português (Portuguese)</option>
+                <option value="ru">Русский (Russian)</option>
+                <option value="zh">中文 (Chinese)</option>
+                <option value="ja">日本語 (Japanese)</option>
+                <option value="ko">한국어 (Korean)</option>
+                <option value="ar">العربية (Arabic)</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+                <option value="bn">বাংলা (Bengali)</option>
+                <option value="vi">Tiếng Việt (Vietnamese)</option>
+                <option value="th">ไทย (Thai)</option>
+                <option value="id">Bahasa Indonesia</option>
+                <option value="ms">Bahasa Melayu (Malay)</option>
+                <option value="tl">Filipino (Tagalog)</option>
+                <option value="tr">Türkçe (Turkish)</option>
+                <option value="pl">Polski (Polish)</option>
+                <option value="uk">Українська (Ukrainian)</option>
+                <option value="nl">Nederlands (Dutch)</option>
+                <option value="sv">Svenska (Swedish)</option>
+                <option value="da">Dansk (Danish)</option>
+                <option value="no">Norsk (Norwegian)</option>
+                <option value="fi">Suomi (Finnish)</option>
+                <option value="cs">Čeština (Czech)</option>
+                <option value="sk">Slovenčina (Slovak)</option>
+                <option value="hu">Magyar (Hungarian)</option>
+                <option value="ro">Română (Romanian)</option>
+                <option value="bg">Български (Bulgarian)</option>
+                <option value="el">Ελληνικά (Greek)</option>
+                <option value="he">עברית (Hebrew)</option>
+                <option value="fa">فارسی (Persian)</option>
+                <option value="ur">اردو (Urdu)</option>
+                <option value="ta">தமிழ் (Tamil)</option>
+                <option value="te">తెలుగు (Telugu)</option>
+                <option value="mr">मराठी (Marathi)</option>
+                <option value="gu">ગુજરાતી (Gujarati)</option>
+                <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                <option value="ml">മലയാളം (Malayalam)</option>
+                <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+                <option value="sw">Kiswahili (Swahili)</option>
+                <option value="am">አማርኛ (Amharic)</option>
+                <option value="ne">नेपाली (Nepali)</option>
+                <option value="si">සිංහල (Sinhala)</option>
+                <option value="my">မြန်မာ (Burmese)</option>
+                <option value="km">ខ្មែរ (Khmer)</option>
+                <option value="lo">ລາວ (Lao)</option>
+                <option value="mn">Монгол (Mongolian)</option>
+            </select>
+        </div>
+        
+        <div class="lms-ai-search-box">
+            <input type="text" 
+                   class="lms-ai-search-input" 
+                   id="lms-ai-search-input" 
+                   placeholder="e.g., How do I create a cohort?"
+                   {{^hascredentials}}disabled{{/hascredentials}}>
+            <button type="button" 
+                    class="lms-mic-btn" 
+                    id="lms-mic-btn"
+                    title="Click to speak your question"
+                    {{^hascredentials}}disabled{{/hascredentials}}>
+                <span class="lms-mic-icon">&#127908;</span>
+                <span class="lms-mic-listening" style="display:none;">&#128308;</span>
+            </button>
+            <button type="button" 
+                    class="lms-ai-search-btn" 
+                    id="lms-ai-search-btn"
+                    {{^hascredentials}}disabled{{/hascredentials}}>
+                <span class="lms-btn-text">Ask AI</span>
+                <span class="lms-btn-loading" style="display:none;">Thinking...</span>
+            </button>
+        </div>
+        
+        {{^hascredentials}}
+        <div class="lms-warning-box">
+            <span class="lms-warning-icon">&#9888;</span>
+            <span>Site ID and API Key not configured. Go to Site Admin &rarr; Plugins &rarr; Local plugins &rarr; AI Moodle Support to set your credentials.</span>
+        </div>
+        {{/hascredentials}}
+        
+        <div class="lms-ai-cost-info">
+            <span class="lms-cost-badge">1 credit per question</span>
+        </div>
+        
+        {{! AI Response Container }}
+        <div class="lms-ai-response" id="lms-ai-response" style="display:none;">
+            <div class="lms-ai-response-header">
+                <span class="lms-ai-icon">&#129302;</span>
+                <span class="lms-ai-title">AI Response</span>
+            </div>
+            <div class="lms-ai-explanation" id="lms-ai-explanation"></div>
+            <div class="lms-ai-steps" id="lms-ai-steps"></div>
+        </div>
+        
+        {{! Error Container }}
+        <div class="lms-ai-error" id="lms-ai-error" style="display:none;">
+            <span class="lms-error-icon">&#10060;</span>
+            <span class="lms-error-text" id="lms-error-text"></span>
+        </div>
+    </div>
+
+    {{! Getting Started Section }}
+    <h3 class="lms-subsection-title">Getting Started</h3>
+    <div class="lms-cards-grid" id="lms-cards-container">
+        <div class="lms-card" data-keywords="install setup begin">
+            <div class="lms-card-header" onclick="lmsToggleCard(this)">
+                <h3 class="lms-card-title">
+                    <span class="lms-card-icon">&#128640;</span>
+                    Installation Guide
+                </h3>
+                <span class="lms-card-toggle">&#9660;</span>
+            </div>
+            <div class="lms-card-content">
+                <p><strong>Step 1:</strong> Download the plugin ZIP file from lms-labs.com</p>
+                <p><strong>Step 2:</strong> In Moodle, go to Site administration &rarr; Plugins &rarr; Install plugins</p>
+                <p><strong>Step 3:</strong> Upload the ZIP file and follow the installation wizard</p>
+                <p><strong>Step 4:</strong> Configure your API key in the plugin settings</p>
+            </div>
+        </div>
+
+        <div class="lms-card" data-keywords="api key configure settings">
+            <div class="lms-card-header" onclick="lmsToggleCard(this)">
+                <h3 class="lms-card-title">
+                    <span class="lms-card-icon">&#128273;</span>
+                    API Configuration
+                </h3>
+                <span class="lms-card-toggle">&#9660;</span>
+            </div>
+            <div class="lms-card-content">
+                <p>Your API key connects your Moodle site to Essay Grader AI services.</p>
+                <p><strong>To get your API key:</strong></p>
+                <ol>
+                    <li>Visit <a href="https://lms-labs.com/pricing" target="_blank">lms-labs.com/pricing</a></li>
+                    <li>Purchase a credit bundle</li>
+                    <li>Your API key will be emailed to you after payment</li>
+                    <li>Paste it in Site admin &rarr; Plugins &rarr; Local plugins &rarr; AI Moodle Support</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="lms-card" data-keywords="credits purchase billing">
+            <div class="lms-card-header" onclick="lmsToggleCard(this)">
+                <h3 class="lms-card-title">
+                    <span class="lms-card-icon">&#128176;</span>
+                    Credits System
+                </h3>
+                <span class="lms-card-toggle">&#9660;</span>
+            </div>
+            <div class="lms-card-content">
+                <p>Essay Grader AI uses a credit-based system for AI operations:</p>
+                <ul>
+                    <li><strong>Grading:</strong> 1 credit per essay graded</li>
+                    <li><strong>Content Creation:</strong> Credits vary by content type</li>
+                    <li><strong>Knowledge Checks:</strong> 1 credit per question generated</li>
+                    <li><strong>AI Search:</strong> 1 credit per question asked</li>
+                </ul>
+                <p>Purchase credits at lms-labs.com/pricing</p>
+            </div>
+        </div>
+    </div>
+
+    {{! AI Plugins Section - Beautiful Cards with Docs Links }}
+    <h3 class="lms-subsection-title">AI Plugins</h3>
+    <div class="lms-plugin-cards-grid">
+        <div class="lms-plugin-card lms-plugin-card-blue" data-keywords="grader essay feedback">
+            <div class="lms-plugin-card-icon">&#9998;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">AI Essay Grader</h3>
+                <p class="lms-plugin-card-desc">Auto-grade essays with growth-mindset feedback</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Criterion-based rubrics</li>
+                    <li>Constructive feedback</li>
+                    <li>Moodle assignment integration</li>
+                    <li>Multi-language</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/ai-grader" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-green" data-keywords="content creator slides course">
+            <div class="lms-plugin-card-icon">&#128218;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">AI Content Creator</h3>
+                <p class="lms-plugin-card-desc">Generate e-learning slideshows with AI images and voiceovers in 52 languages</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Visual Topic Builder</li>
+                    <li>Competency mapping</li>
+                    <li>AI images &amp; voiceovers</li>
+                    <li>Completion conditions</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/ai-content-creator" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-orange" data-keywords="knowledge check questions quiz">
+            <div class="lms-plugin-card-icon">&#10003;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">AI Knowledge Check</h3>
+                <p class="lms-plugin-card-desc">Interactive MCQ quizzes with AI voiceover explanations and gradebook</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Psychometric distractors</li>
+                    <li>Bloom's distribution</li>
+                    <li>Attempt tracking</li>
+                    <li>52 language voiceovers</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/ai-knowledge-check" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-purple" data-keywords="quiz mcq multiple choice ai">
+            <div class="lms-plugin-card-icon">&#128203;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">AI Quiz</h3>
+                <p class="lms-plugin-card-desc">AI-powered quiz with 12 question types and security features</p>
+                <ul class="lms-plugin-card-features">
+                    <li>12 question types</li>
+                    <li>Bloom's auto-detection</li>
+                    <li>Webcam proctoring</li>
+                    <li>52 language voiceovers</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/ai-quiz" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-violet" data-keywords="learning activities revision interactive">
+            <div class="lms-plugin-card-icon">&#127922;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">AI Learning Activities</h3>
+                <p class="lms-plugin-card-desc">Generate 5 interactive revision activities from pasted learning content</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Card Select &amp; Sorting</li>
+                    <li>Matching &amp; Ordering</li>
+                    <li>Mobile-first design</li>
+                    <li>Completion tracking</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/ai-learning-activities" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-teal" data-keywords="practical assessment workplace">
+            <div class="lms-plugin-card-icon">&#128221;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">AI Practical Assessment</h3>
+                <p class="lms-plugin-card-desc">Generate workplace assessments with skills checklists and supervisor verification</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Skills checklists</li>
+                    <li>Workplace forms</li>
+                    <li>Supervisor verification</li>
+                    <li>Competency mapping</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/ai-practical-assessment" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-amber" data-keywords="verify id identity photo">
+            <div class="lms-plugin-card-icon">&#128247;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">AI Verify ID</h3>
+                <p class="lms-plugin-card-desc">Identity verification with photo capture and AI matching</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Photo capture</li>
+                    <li>AI face matching</li>
+                    <li>Trainer verification</li>
+                    <li>Privacy compliant</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/ai-verify-id" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-rose" data-keywords="essay maker generation practice">
+            <div class="lms-plugin-card-icon">&#9997;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">AI Essay Maker</h3>
+                <p class="lms-plugin-card-desc">AI-powered essay generation for practice and exemplars</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Structured essays</li>
+                    <li>Topic-based generation</li>
+                    <li>Multiple formats</li>
+                    <li>Language support</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/ai-essay-maker" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-cyan" data-keywords="video conference livekit meeting">
+            <div class="lms-plugin-card-icon">&#127909;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">AI Video Conference</h3>
+                <p class="lms-plugin-card-desc">Video conferencing with AI facilitation modes</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Observer/Facilitator/Summariser</li>
+                    <li>LiveKit integration</li>
+                    <li>Credit-based billing</li>
+                    <li>AI meeting notes</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/ai-video-conference" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-indigo" data-keywords="course format tutor chatbot">
+            <div class="lms-plugin-card-icon">&#127891;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">AI Course Format</h3>
+                <p class="lms-plugin-card-desc">Course format with integrated AI Tutor chatbot</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Quiz-level awareness</li>
+                    <li>Activity context</li>
+                    <li>Pedagogical guardrails</li>
+                    <li>Chat memory</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/ai-course-format" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-emerald" data-keywords="support help search ai">
+            <div class="lms-plugin-card-icon">&#129302;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">AI Support</h3>
+                <p class="lms-plugin-card-desc">AI-powered help system with intelligent search</p>
+                <ul class="lms-plugin-card-features">
+                    <li>52 language support</li>
+                    <li>Voice input</li>
+                    <li>Plugin detection</li>
+                    <li>Role-based filtering</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/ai-support" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-sky" data-keywords="rto compliance asqa">
+            <div class="lms-plugin-card-icon">&#128737;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">RTO Compliance</h3>
+                <p class="lms-plugin-card-desc">ASQA 2025 Practice Guide compliance for Australian RTOs</p>
+                <ul class="lms-plugin-card-features">
+                    <li>17 compliance tables</li>
+                    <li>TAS Document Generator</li>
+                    <li>Trainer credentials</li>
+                    <li>ASQA Standards</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/rto-compliance" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-slate" data-keywords="training matrix hcm workforce">
+            <div class="lms-plugin-card-icon">&#128202;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">AI Training Matrix</h3>
+                <p class="lms-plugin-card-desc">HCM training matrix for workforce compliance</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Job position mapping</li>
+                    <li>Skills gap analysis</li>
+                    <li>Training recommendations</li>
+                    <li>Compliance reports</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/training-matrix" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+    </div>
+
+    {{! Dashboard Blocks Section }}
+    <h3 class="lms-subsection-title">Dashboard Blocks</h3>
+    <div class="lms-plugin-cards-grid">
+        <div class="lms-plugin-card lms-plugin-card-blue" data-keywords="dashboard block grading stats">
+            <div class="lms-plugin-card-icon">&#128202;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">AI Dashboard Block</h3>
+                <p class="lms-plugin-card-desc">Dashboard widget showing grading stats and recent activity</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Grading statistics</li>
+                    <li>Recent submissions</li>
+                    <li>Quick actions</li>
+                    <li>Credit balance</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/dashboard-block" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-green" data-keywords="dashboard quick links navigation">
+            <div class="lms-plugin-card-icon">&#128279;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">AI Dashboard Quick Links</h3>
+                <p class="lms-plugin-card-desc">Quick access navigation block for all AI plugins</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Plugin shortcuts</li>
+                    <li>Settings links</li>
+                    <li>Documentation links</li>
+                    <li>Credit info</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/ai-dashboard-quick-links" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-emerald" data-keywords="progress student completion tracking">
+            <div class="lms-plugin-card-icon">&#127942;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">My Progress Block</h3>
+                <p class="lms-plugin-card-desc">Student progress dashboard with completion tracking</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Course completion</li>
+                    <li>Activity circles</li>
+                    <li>Progress bars</li>
+                    <li>Category grouping</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/my-progress" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-blue" data-keywords="students progress teacher view">
+            <div class="lms-plugin-card-icon">&#128101;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">My Students Progress Block</h3>
+                <p class="lms-plugin-card-desc">Teacher view of student progress across courses</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Student list</li>
+                    <li>Completion rates</li>
+                    <li>Clickable activities</li>
+                    <li>Category indicators</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/my-students-progress" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+    </div>
+
+    {{! Time Saving Plugins Section }}
+    <h3 class="lms-subsection-title">Time Saving Plugins</h3>
+    <div class="lms-plugin-cards-grid">
+        <div class="lms-plugin-card lms-plugin-card-orange" data-keywords="quiz access rule submission">
+            <div class="lms-plugin-card-icon">&#128274;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">Quiz Access Rule</h3>
+                <p class="lms-plugin-card-desc">Secure AI-graded quiz submission with essay enforcement</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Submission controls</li>
+                    <li>Essay enforcement</li>
+                    <li>Grade integration</li>
+                    <li>Auto-marking</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/quiz-access-rule" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-teal" data-keywords="course prerequisite completion">
+            <div class="lms-plugin-card-icon">&#128279;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">Course Prerequisite</h3>
+                <p class="lms-plugin-card-desc">Prerequisite course completion requirements</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Course dependencies</li>
+                    <li>Completion checks</li>
+                    <li>Enrolment gates</li>
+                    <li>Visual indicators</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/course-prerequisite" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-sky" data-keywords="activity navigation arrows">
+            <div class="lms-plugin-card-icon">&#9194;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">Activity Navigation</h3>
+                <p class="lms-plugin-card-desc">Next/previous navigation arrows for activities</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Forward/backward nav</li>
+                    <li>Completion-based visibility</li>
+                    <li>Responsive design</li>
+                    <li>Dark mode</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/activity-navigation" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-purple" data-keywords="video compress upload ffmpeg">
+            <div class="lms-plugin-card-icon">&#127916;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">Video Compress</h3>
+                <p class="lms-plugin-card-desc">Automatic video compression for uploads</p>
+                <ul class="lms-plugin-card-features">
+                    <li>FFmpeg compression</li>
+                    <li>Quality presets</li>
+                    <li>Background processing</li>
+                    <li>Auto-detect uploads</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/video-compress" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-rose" data-keywords="speed performance monitoring">
+            <div class="lms-plugin-card-icon">&#9889;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">Speed</h3>
+                <p class="lms-plugin-card-desc">Performance monitoring and bottleneck identification</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Real-time metrics</li>
+                    <li>Bottleneck detection</li>
+                    <li>Recommendations</li>
+                    <li>Quiz latency</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/speed" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-amber" data-keywords="course version control audit">
+            <div class="lms-plugin-card-icon">&#128196;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">Course Version Control</h3>
+                <p class="lms-plugin-card-desc">Course version management with audit trail</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Version tracking</li>
+                    <li>Auto-lock</li>
+                    <li>ASQA guidance</li>
+                    <li>TAS linking</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/courseversion" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-cyan" data-keywords="groups management intake">
+            <div class="lms-plugin-card-icon">&#128101;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">Groups Management</h3>
+                <p class="lms-plugin-card-desc">Intake management with group date windows</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Intake management</li>
+                    <li>Date windows</li>
+                    <li>Student banners</li>
+                    <li>Compliance reports</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/groups-management" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-slate" data-keywords="change site font google">
+            <div class="lms-plugin-card-icon">&#127912;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">Change Site Font</h3>
+                <p class="lms-plugin-card-desc">Change the Moodle site font</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Font selection</li>
+                    <li>Google Fonts</li>
+                    <li>Site-wide changes</li>
+                    <li>Preview</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/change-site-font" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-violet" data-keywords="cohort branding logo theme">
+            <div class="lms-plugin-card-icon">&#127912;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">Cohort Branding</h3>
+                <p class="lms-plugin-card-desc">Brand customisation per cohort</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Logo per cohort</li>
+                    <li>Colour themes</li>
+                    <li>Dashboard branding</li>
+                    <li>Multi-brand support</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/cohort-branding" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-indigo" data-keywords="assignment benchmarks grading">
+            <div class="lms-plugin-card-icon">&#128200;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">Assignment Benchmarks</h3>
+                <p class="lms-plugin-card-desc">Grading benchmarks for assignments</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Grade comparison</li>
+                    <li>Benchmark indicators</li>
+                    <li>Visual rubrics</li>
+                    <li>Performance trends</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/benchmarks" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-emerald" data-keywords="2fa sso authentication security">
+            <div class="lms-plugin-card-icon">&#128274;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">Simple 2FA &amp; SSO</h3>
+                <p class="lms-plugin-card-desc">Two-factor authentication and Single Sign-On</p>
+                <ul class="lms-plugin-card-features">
+                    <li>Google Authenticator TOTP</li>
+                    <li>Admin 2FA enforcement</li>
+                    <li>OAuth2/OIDC SSO</li>
+                    <li>Rate limiting</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/simple-2fa" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+
+        <div class="lms-plugin-card lms-plugin-card-blue" data-keywords="central config api key site id">
+            <div class="lms-plugin-card-icon">&#9881;</div>
+            <div class="lms-plugin-card-content">
+                <h3 class="lms-plugin-card-title">AI Grader Central Config</h3>
+                <p class="lms-plugin-card-desc">Centralised Site ID and API Key for all AI plugins</p>
+                <ul class="lms-plugin-card-features">
+                    <li>One-time setup</li>
+                    <li>Shared credentials</li>
+                    <li>Multi-plugin support</li>
+                    <li>Easy management</li>
+                </ul>
+                <a href="https://lms-labs.com/docs/ai-central-config" target="_blank" class="lms-plugin-card-btn">View Documentation</a>
+            </div>
+        </div>
+    </div>
+
+    {{! Installed Plugins Table }}
+    <h2 class="lms-section-title">AI Plugins</h2>
+    <table class="lms-plugins-table">
+        <thead>
+            <tr>
+                <th>Plugin</th>
+                <th>Status</th>
+                <th>Version</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#plugins}}
+            <tr>
+                <td>{{name}}</td>
+                <td>
+                    {{#installed}}
+                    <span class="lms-status-installed">&#10003; Installed</span>
+                    {{/installed}}
+                    {{^installed}}
+                    <span class="lms-status-notinstalled">&#10007; Not Installed</span>
+                    {{/installed}}
+                </td>
+                <td>{{version}}</td>
+                <td>
+                    {{#installed}}
+                    <a href="{{docurl}}" target="_blank" class="lms-doc-link">View Docs</a>
+                    {{/installed}}
+                    {{^installed}}
+                        {{#isready}}
+                        <a href="{{downloadurl}}" target="_blank" class="lms-download-link">&#8595; Download</a>
+                        {{/isready}}
+                        {{^isready}}
+                        <a href="{{docurl}}" target="_blank" class="lms-doc-link">View Docs</a>
+                        {{/isready}}
+                    {{/installed}}
+                </td>
+            </tr>
+            {{/plugins}}
+        </tbody>
+    </table>
+
+    {{! Footer }}
+    <div class="lms-footer">
+        <p>AI Moodle Support v{{pluginversion}} | <a href="https://lms-labs.com" target="_blank">lms-labs.com</a> | <a href="https://lms-labs.com/docs" target="_blank">Full Documentation</a></p>
+    </div>
+</div>
+
+{{! Inline Vanilla JS - No AMD modules }}
+<script>
+(function() {
+    'use strict';
+    
+    console.log('[AI Moodle Support] Initializing...');
+    
+    var container = document.querySelector('.local-moodlesupport');
+    if (!container) {
+        console.error('[AI Moodle Support] Container not found!');
+        return;
+    }
+    
+    var siteBase = container.getAttribute('data-sitebase') || '';
+    var sessKey = container.getAttribute('data-sesskey') || '';
+    var ajaxUrl = container.getAttribute('data-ajaxurl') || '';
+    var pixUrl = container.getAttribute('data-pixurl') || '';
+    var adminPaths = {};
+    try {
+        adminPaths = JSON.parse(container.getAttribute('data-adminpaths') || '{}');
+    } catch(e) {
+        console.error('[AI Moodle Support] Failed to parse admin paths:', e);
+    }
+    var currentCredits = parseInt(container.getAttribute('data-credits') || '0', 10);
+    
+    console.log('[AI Moodle Support] Config:', {
+        siteBase: siteBase,
+        ajaxUrl: ajaxUrl,
+        currentCredits: currentCredits,
+        hasSessionKey: !!sessKey
+    });
+    
+    window.lmsToggleCard = function(header) {
+        var card = header.parentElement;
+        var toggle = header.querySelector('.lms-card-toggle');
+        var isOpen = card.classList.toggle('is-open');
+        if (toggle) {
+            toggle.innerHTML = isOpen ? '&#9650;' : '&#9660;';
+        }
+    };
+    
+    function escapeHtml(text) {
+        var div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+    
+    // Truncate text at word boundary (never mid-word)
+    function truncateAtWord(text, maxLen) {
+        if (!text || text.length <= maxLen) return text;
+        var truncated = text.substring(0, maxLen);
+        var lastSpace = truncated.lastIndexOf(' ');
+        if (lastSpace > maxLen * 0.7) {
+            return truncated.substring(0, lastSpace) + '...';
+        }
+        return truncated + '...';
+    }
+    
+    // Inject hyperlinks for admin navigation terms (blue/bold)
+    function injectAdminLinks(text) {
+        if (!text) return '';
+        
+        // Escape HTML first
+        var escaped = escapeHtml(text);
+        
+        // Define link mappings - only site-level pages that don't require course ID
+        var linkMap = {
+            'course management': '/course/management.php',
+            'site administration': '/admin/search.php',
+            'enrolment methods': '/admin/settings.php?section=manageenrols',
+            'site admin': '/admin/search.php',
+            'cohorts': '/cohort/index.php',
+            'cohort': '/cohort/index.php',
+            'users': '/admin/user.php',
+            'accounts': '/admin/user.php',
+            'courses': '/course/management.php',
+            'plugins': '/admin/plugins.php',
+            'roles': '/admin/roles/manage.php',
+            'categories': '/course/management.php',
+            'dashboard': '/my/',
+            'calendar': '/calendar/view.php'
+        };
+        
+        // Sort by length descending to match longer phrases first
+        var keywords = Object.keys(linkMap).sort(function(a, b) {
+            return b.length - a.length;
+        });
+        
+        // Replace keywords with hyperlinks (only FIRST occurrence, case-insensitive)
+        var replacedBaseWords = {};
+        for (var i = 0; i < keywords.length; i++) {
+            var keyword = keywords[i];
+            
+            // Get base word (remove trailing 's' for singular/plural matching)
+            var baseWord = keyword.replace(/s$/, '');
+            if (replacedBaseWords[baseWord]) continue;
+            
+            // Case-insensitive regex, but NO global flag - only replace first match
+            var regex = new RegExp('\\b(' + keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')\\b', 'i');
+            var match = escaped.match(regex);
+            
+            if (match) {
+                var url = siteBase + linkMap[keyword];
+                // Replace only the first match, preserving original case
+                escaped = escaped.replace(regex, '<a href="' + url + '" target="_blank" class="lms-admin-link">' + match[1] + '</a>');
+                replacedBaseWords[baseWord] = true;
+            }
+        }
+        
+        return escaped;
+    }
+    
+    function findAdminPath(text) {
+        var lower = text.toLowerCase();
+        for (var key in adminPaths) {
+            if (lower.indexOf(key) !== -1) {
+                var pathData = adminPaths[key];
+                // Handle new format {path, label} or old format (string)
+                if (typeof pathData === 'object') {
+                    return { path: pathData.path, label: pathData.label };
+                } else {
+                    return { path: pathData, label: 'Open in Moodle' };
+                }
+            }
+        }
+        return null;
+    }
+    
+    // Get docs base URL from container for correct Moodle version
+    var docsBaseUrl = container.getAttribute('data-docsbaseurl') || 'https://docs.moodle.org/405/en/';
+    var moodleVersionRaw = container.getAttribute('data-moodleversionraw') || '4.5';
+    
+    function parseAIResponse(answer) {
+        var result = { steps: [], tips: [], docsLink: null, overview: null };
+        
+        if (!answer) return result;
+        
+        // Extract topic from Moodle docs URL in AI response
+        // We use the SITE's docsBaseUrl (correct version), not the AI's version
+        var topicMatch = answer.match(/docs\.moodle\.org\/\d+\/[a-z]+\/([A-Za-z0-9_\-]+)/i);
+        if (topicMatch) {
+            var topic = decodeURIComponent(topicMatch[1]).replace(/_/g, ' ').replace(/[→←↑↓►◄▶◀\u2192\u2190\u2191\u2193]+$/, '').trim();
+            result.docsLink = {
+                url: docsBaseUrl + topicMatch[1],
+                version: moodleVersionRaw,
+                topic: topic
+            };
+        }
+        
+        // Clean markdown/HTML - strip ALL anchor tags regardless of attribute order
+        // First pass: remove anchor tags while keeping their text content
+        var text = answer
+            .replace(/<a\b[^>]*>([\s\S]*?)<\/a>/gi, '$1')  // Strip anchors, keep content (handles multiline)
+            .replace(/<a\b[^>]*>/gi, '')                    // Remove orphan opening <a> tags
+            .replace(/<\/a>/gi, '');                        // Remove orphan closing </a> tags
+        
+        // Remove the docs reference text from the content (it will be shown as a button)
+        // CRITICAL: Handle ALL markdown links to docs.moodle.org regardless of link text language
+        text = text
+            .replace(/\[[^\]]*\]\(https?:\/\/docs\.moodle\.org[^\)]*\)/gi, '')  // Any markdown link to docs.moodle.org
+            .replace(/\[([^\]]*(?:Moodle|Docs|docs)[^\]]*)\]\([^\)]+\)/gi, '')
+            .replace(/For further details[^\.]*docs\.moodle\.org[^\n]*/gi, '')
+            .replace(/refer to[^\.]*docs\.moodle\.org[^\n]*/gi, '')
+            .replace(/official Moodle documentation[^\.]*\./gi, '')
+            .replace(/For more (?:detailed\s+)?(?:information|details)[,\s]+(?:visit|see)[^\.]*docs\.moodle\.org[^\n]*/gi, '')
+            .replace(/For more (?:detailed\s+)?(?:information|details)[,\s]+(?:visit|see) the\s*$/gim, '')
+            .replace(/For more (?:information|details)[:\s]+https?:\/\/[^\s\n]*/gi, '')
+            // Catch leaked URL fragments like "(https://docs..." or "[https://docs..."
+            .replace(/[\[\(]https?:\/\/docs\.moodle\.org[^\s\]\)]*[\]\)]?/gi, '')
+            // Catch any standalone docs.moodle.org URLs
+            .replace(/https?:\/\/docs\.moodle\.org[^\s\n\]\)]*/gi, '');
+        
+        // Second pass: Convert <ol><li> to numbered steps BEFORE general HTML stripping
+        // This ensures ordered lists become "1. ", "2. ", etc. instead of "- "
+        var olStepNum = 0;
+        text = text.replace(/<ol[^>]*>([\s\S]*?)<\/ol>/gi, function(match, content) {
+            olStepNum = 0;
+            return content.replace(/<li[^>]*>/gi, function() {
+                olStepNum++;
+                return '\n' + olStepNum + '. ';
+            });
+        });
+        
+        // Convert remaining <li> (from <ul>) to bullets, then strip other HTML
+        text = text
+            .replace(/<\/?strong>/gi, '')
+            .replace(/<\/?em>/gi, '')
+            .replace(/<\/?p>/gi, '\n')
+            .replace(/<br\s*\/?>/gi, '\n')
+            .replace(/<\/?[ou]l>/gi, '\n')
+            .replace(/<li>/gi, '\n- ')
+            .replace(/<\/li>/gi, '')
+            .replace(/<[^>]+>/g, '')                     // Remove any remaining HTML tags
+            .replace(/\*{1,2}([^*]+)\*{1,2}/g, '$1')
+            .replace(/#{1,4}\s*/g, '');
+        
+        // CRITICAL: Normalize by inserting newlines before step patterns
+        // This handles AI responses where steps are in a single paragraph
+        text = text
+            .replace(/[\.\!\?]\s*-?\s*(?=Step\s*\d)/gi, '.\n')  // Period before "Step N"
+            .replace(/[\.\!\?]\s*-?\s*(?=\d+[\.\:\)])/g, '.\n') // Period before "1." "2:" etc
+            .replace(/\s+-\s+(?=Step\s*\d)/gi, '\n')            // Dash before "Step N"
+            .replace(/\s+-\s+(?=\d+[\.\:\)])/g, '\n');          // Dash before numbered item
+        
+        // Extract TIP/NOTE lines BEFORE parsing steps (so they go to tips array, not step details)
+        var tipMatches = text.match(/^TIP[:\s]+.+$/gim);
+        if (tipMatches) {
+            for (var t = 0; t < tipMatches.length; t++) {
+                var tipText = tipMatches[t].replace(/^TIP[:\s]+/i, '').trim();
+                if (tipText && tipText.length > 5) {
+                    result.tips.push(tipText);
+                }
+            }
+            // Remove TIP lines from text so they don't get parsed as step details
+            text = text.replace(/^TIP[:\s]+.+$/gim, '');
+        }
+        
+        var lines = text.split('\n');
+        var stepNum = 0;
+        var currentStep = null;
+        var introSkipped = false;
+        
+        for (var i = 0; i < lines.length; i++) {
+            var line = lines[i].trim();
+            if (!line) continue;
+            
+            // Skip intro phrases at the beginning
+            if (!introSkipped && /^(certainly|sure|here's|here is|of course|i'd be happy|let me)/i.test(line)) {
+                introSkipped = true;
+                continue;
+            }
+            
+            // Match numbered steps: "Step 1:", "1.", "1)", "1 -", "1:"
+            var match = line.match(/^(?:step\s*)?(\d+)[\.\:\)\-\s]+(.+)/i);
+            
+            if (match) {
+                introSkipped = true;
+                if (currentStep) result.steps.push(currentStep);
+                stepNum = parseInt(match[1], 10);
+                var title = match[2].trim();
+                
+                // Strip leading dashes/bullets from title (same regex as test parser)
+                title = title.replace(/^[\-\u2013\u2014\u2015\u2010\u2011\u2012\u2212\u2043]+\s*/g, '').trim();
+                
+                // Check if this is a TIP/NOTE - should NOT be a step, add to tips instead
+                if (/^(TIP|NOTE|IMPORTANT|HINT|PRO TIP|WARNING)[:\s]/i.test(title)) {
+                    var tipText = title.replace(/^(TIP|NOTE|IMPORTANT|HINT|PRO TIP|WARNING)[:\s]+/i, '').trim();
+                    if (tipText) result.tips.push(tipText);
+                    currentStep = null;
+                    continue;
+                }
+                
+                // Strip "OVERVIEW:" prefix from step titles - will be shown in overview section
+                title = title.replace(/^OVERVIEW[:\s]+/i, '').trim();
+                
+                currentStep = { number: stepNum, title: title, details: [], action: null };
+                
+                // Find matching admin path
+                var pathInfo = findAdminPath(title);
+                if (pathInfo) {
+                    currentStep.action = pathInfo;
+                }
+            } else if (currentStep) {
+                // Add as detail bullet - strip leading dashes
+                var detail = line.replace(/^[\-\u2013\u2014\u2022]+\s*/, '').trim();
+                
+                // Skip garbage patterns: partial URLs, domain fragments, incomplete "For more" phrases
+                if (/^Go to https?:\/\/[a-z]+\.?$/i.test(detail)) continue;  // "Go to https://moodle."
+                if (/^[a-z]{2,4} and (select|choose|click)/i.test(detail)) continue;  // "com and select..."
+                if (/^For more information\.?$/i.test(detail)) continue;  // "For more information" alone
+                if (/^For more information,?\s*$/i.test(detail)) continue;  // "For more information," alone
+                
+                if (detail && detail.length > 5) {
+                    // Split long details into multiple bullets
+                    var sentences = detail.match(/[^\.]+\./g);
+                    if (sentences && sentences.length > 1) {
+                        for (var s = 0; s < sentences.length; s++) {
+                            var sent = sentences[s].trim();
+                            if (sent.length > 10) {
+                                currentStep.details.push(sent);
+                                if (!currentStep.action) {
+                                    var pathInfo = findAdminPath(sent);
+                                    if (pathInfo) currentStep.action = pathInfo;
+                                }
+                            }
+                        }
+                    } else {
+                        currentStep.details.push(detail);
+                        if (!currentStep.action) {
+                            var pathInfo = findAdminPath(detail);
+                            if (pathInfo) currentStep.action = pathInfo;
+                        }
+                    }
+                }
+            } else {
+                // Before first step - check if it contains step-like content inline
+                var inlineSteps = line.match(/step\s*(\d+)/gi);
+                if (inlineSteps && inlineSteps.length > 0) {
+                    // Force split on "Step N" patterns
+                    var parts = line.split(/(?=step\s*\d)/gi);
+                    for (var p = 0; p < parts.length; p++) {
+                        var part = parts[p].trim();
+                        var stepMatch = part.match(/^step\s*(\d+)[\.\:\)\-\s]*(.+)/i);
+                        if (stepMatch) {
+                            if (currentStep) result.steps.push(currentStep);
+                            currentStep = {
+                                number: parseInt(stepMatch[1], 10),
+                                title: truncateAtWord(stepMatch[2].trim(), 200),
+                                details: [],
+                                action: findAdminPath(stepMatch[2])
+                            };
+                        }
+                    }
+                } else if (line.length > 15) {
+                    result.tips.push(line);
+                }
+            }
+        }
+        
+        if (currentStep) result.steps.push(currentStep);
+        
+        // Extract OVERVIEW section (new format) or Quick Overview from Step 1
+        // Stop at numbered steps like "1." or "Step 1" to avoid including steps in overview
+        var overviewMatch = text.match(/OVERVIEW[:\s]+([^\n]+)/i);
+        if (overviewMatch) {
+            // Only take text up to first numbered pattern (1. or Step 1)
+            var overviewText = overviewMatch[1].trim();
+            var numberedStart = overviewText.search(/\s+\d+[\.\:\)]/);
+            if (numberedStart > 20) {
+                overviewText = overviewText.substring(0, numberedStart).trim();
+            }
+            result.overview = overviewText;
+            // Remove tips that contain the overview content (avoid duplication in Additional Info)
+            var overviewLower = result.overview.toLowerCase().substring(0, 40);
+            result.tips = result.tips.filter(function(tip) {
+                var tipLower = tip.toLowerCase();
+                return tipLower.indexOf(overviewLower) === -1 && tipLower.indexOf('overview') === -1;
+            });
+            // Also remove Step 1 if it's essentially the overview content (duplicate)
+            if (result.steps.length > 0) {
+                var firstStepContent = (result.steps[0].title || '').toLowerCase().substring(0, 50);
+                var overviewContent = result.overview.toLowerCase().substring(0, 50);
+                // If first 50 chars match significantly, remove Step 1
+                if (overviewContent.indexOf(firstStepContent) !== -1 || 
+                    firstStepContent.indexOf(overviewContent) !== -1 ||
+                    firstStepContent === overviewContent) {
+                    result.steps.shift();
+                }
+            }
+        } else if (result.steps.length > 0) {
+            var firstStep = result.steps[0];
+            var titleLower = (firstStep.title || '').toLowerCase();
+            
+            // Check if Step 1 is an overview/intro (not an action)
+            var isOverviewStep = (
+                titleLower.indexOf('quick overview') !== -1 || 
+                titleLower.indexOf('overview') !== -1 ||
+                titleLower.indexOf('to create') !== -1 ||
+                titleLower.indexOf('to add') !== -1 ||
+                titleLower.indexOf('to set up') !== -1 ||
+                titleLower.indexOf('to configure') !== -1 ||
+                titleLower.indexOf('follow these steps') !== -1 ||
+                titleLower.indexOf('here is how') !== -1 ||
+                titleLower.indexOf('here\'s how') !== -1 ||
+                /^(to|for|in order to|when you want to)\s/i.test(titleLower)
+            );
+            
+            if (isOverviewStep) {
+                var overviewText = firstStep.title.replace(/^(quick\s*)?overview[:\s]*/i, '').trim();
+                if (firstStep.details && firstStep.details.length > 0) {
+                    overviewText += ' ' + firstStep.details.join(' ');
+                }
+                result.overview = overviewText;
+                result.steps.shift();
+            }
+        }
+        
+        // Filter out steps that are section headings or redundant navigation
+        var skipPatterns = [
+            /^step[\-\s]*by[\-\s]*step\s*instructions?[:\s]*$/i,
+            /^instructions?[:\s]*$/i,
+            /^detailed\s*steps?[:\s]*$/i,
+            /^how\s*to[:\s]*$/i,
+            /^procedure[:\s]*$/i,
+            /^steps?[:\s]*$/i,
+            /^navigate\s*to\s*\w+[:\s]*$/i,  // "Navigate to Cohorts"
+            /^go\s*to\s*\w+[:\s]*$/i,        // "Go to Cohorts"
+            /^open\s*\w+[:\s]*$/i,           // "Open Cohorts"
+            /^access\s*\w+[:\s]*$/i          // "Access Cohorts"
+        ];
+        
+        // Also detect and merge redundant navigation steps
+        var seenNavTargets = {};
+        result.steps = result.steps.filter(function(step) {
+            var title = (step.title || '').trim();
+            var titleLower = title.toLowerCase();
+            
+            // Skip pure heading patterns
+            for (var p = 0; p < skipPatterns.length; p++) {
+                if (skipPatterns[p].test(title)) {
+                    return false;
+                }
+            }
+            
+            // Detect navigation target to avoid duplicates
+            var navMatch = titleLower.match(/(?:navigate|go|open|access)\s*(?:to\s*)?(.+)/i);
+            if (navMatch) {
+                var target = navMatch[1].replace(/[:\s]+$/, '').toLowerCase();
+                if (seenNavTargets[target]) {
+                    return false; // Skip duplicate navigation
+                }
+                seenNavTargets[target] = true;
+            }
+            
+            // Check for "Site administration >" in details - if title is just nav, skip
+            if (step.details && step.details.length > 0) {
+                var hasFullPath = step.details.some(function(d) {
+                    return /site\s*administration\s*>/i.test(d);
+                });
+                if (hasFullPath && /^(navigate|go|open|access)\s*(to)?\s*/i.test(titleLower)) {
+                    // This step's title is just "Navigate to X" but details have full path
+                    // Keep it but the full path in details is the real instruction
+                }
+            }
+            
+            return true;
+        });
+        
+        // Renumber remaining steps
+        for (var r = 0; r < result.steps.length; r++) {
+            result.steps[r].number = r + 1;
+        }
+        
+        // Fallback: no steps parsed, try to create from tips
+        if (result.steps.length === 0 && result.tips.length > 0) {
+            for (var t = 0; t < Math.min(result.tips.length, 5); t++) {
+                result.steps.push({
+                    number: t + 1,
+                    title: truncateAtWord(result.tips[t], 200),
+                    details: [],
+                    action: findAdminPath(result.tips[t])
+                });
+            }
+            result.tips = [];
+        }
+        
+        // Last resort: single answer block - no truncation, show full answer
+        if (result.steps.length === 0) {
+            var cleanText = text.replace(/\n+/g, ' ').trim();
+            if (cleanText) {
+                result.steps.push({
+                    number: 1,
+                    title: 'Answer',
+                    details: [cleanText],
+                    action: findAdminPath(cleanText)
+                });
+            }
+        }
+        
+        return result;
+    }
+    
+    function isPermissionDenied(parsed) {
+        if (!parsed || !parsed.steps) return false;
+        var fullText = '';
+        for (var i = 0; i < parsed.steps.length; i++) {
+            fullText += ' ' + (parsed.steps[i].title || '');
+            if (parsed.steps[i].details) {
+                fullText += ' ' + parsed.steps[i].details.join(' ');
+            }
+        }
+        fullText = fullText.toLowerCase();
+        return (fullText.indexOf('do not have permission') !== -1 ||
+                fullText.indexOf("don't have permission") !== -1 ||
+                fullText.indexOf('you do not have') !== -1 ||
+                fullText.indexOf('as a student') !== -1 ||
+                fullText.indexOf('contact your administrator') !== -1 ||
+                fullText.indexOf('contact an administrator') !== -1 ||
+                fullText.indexOf('requires administrator') !== -1 ||
+                fullText.indexOf('admin-only') !== -1 ||
+                fullText.indexOf('only administrators') !== -1);
+    }
+    
+    function renderPermissionDenied() {
+        return '<div class="lms-permission-denied">' +
+               '<div class="lms-permission-icon">&#128683;</div>' +
+               '<div class="lms-permission-text">' +
+               '<strong>Permission Required</strong>' +
+               '<p>Sorry, you don\'t have permission to do that as a student.</p>' +
+               '</div>' +
+               '</div>';
+    }
+    
+    function renderSteps(parsed) {
+        if (!parsed || !parsed.steps || parsed.steps.length === 0) return '';
+        
+        // Check for permission-denied response - show simple message instead
+        if (isPermissionDenied(parsed)) {
+            return renderPermissionDenied();
+        }
+        
+        var html = '';
+        
+        // Render Quick Overview section above steps if present
+        if (parsed.overview) {
+            html += '<div class="lms-overview-section">' +
+                    '<div class="lms-overview-title">Quick Overview</div>' +
+                    '<p class="lms-overview-text">' + injectAdminLinks(parsed.overview) + '</p>' +
+                    '</div>';
+        }
+        
+        html += '<div class="lms-steps-list">';
+        var primaryAction = null; // Collect first action for single button at end
+        
+        for (var i = 0; i < parsed.steps.length; i++) {
+            var step = parsed.steps[i];
+            
+            // Capture first action found for the single CTA at end
+            if (step.action && !primaryAction) {
+                primaryAction = step.action;
+            }
+            
+            // Step card - use injectAdminLinks for title to create hyperlinks
+            html += '<div class="lms-step-card">' +
+                    '<div class="lms-step-header">' +
+                    '<span class="lms-step-badge">Step ' + step.number + '</span>' +
+                    '<span class="lms-step-title">' + injectAdminLinks(step.title) + '</span>' +
+                    '</div>';
+            
+            // Details as bullet list - use injectAdminLinks for hyperlinks
+            if (step.details && step.details.length > 0) {
+                html += '<ul class="lms-step-details">';
+                for (var j = 0; j < step.details.length; j++) {
+                    html += '<li>' + injectAdminLinks(step.details[j]) + '</li>';
+                }
+                html += '</ul>';
+            }
+            
+            // NO per-step button - only one at the end
+            
+            html += '</div>';
+        }
+        
+        html += '</div>';
+        
+        // CTA buttons container at the very end
+        var hasButtons = primaryAction || parsed.docsLink;
+        if (hasButtons) {
+            html += '<div class="lms-cta-container">';
+            
+            // Primary admin action button (if found)
+            if (primaryAction) {
+                var fullUrl = siteBase + primaryAction.path;
+                html += '<a href="' + escapeHtml(fullUrl) + '" target="_blank" class="lms-step-btn lms-primary-cta">' +
+                        '<span class="lms-btn-icon">&#8594;</span> ' + 
+                        escapeHtml(primaryAction.label) + 
+                        '</a>';
+            }
+            
+            // Official Moodle Docs button - simple text version
+            if (parsed.docsLink) {
+                html += '<a href="' + escapeHtml(parsed.docsLink.url) + '" target="_blank" class="lms-step-btn lms-docs-cta">' +
+                        'Moodle&#8482; Docs - ' + escapeHtml(parsed.docsLink.version) + ' - ' + escapeHtml(parsed.docsLink.topic) +
+                        '</a>';
+            }
+            
+            html += '</div>';
+        }
+        
+        // Tips section - styled box like Quick Overview
+        if (parsed.tips && parsed.tips.length > 0) {
+            // Filter out incomplete/weird sentences and URL fragments
+            var cleanTips = parsed.tips.filter(function(tip) {
+                var lower = tip.toLowerCase();
+                // Skip incomplete sentences
+                if (/for more detailed information,?\s*visit\s*the\s*$/i.test(tip)) return false;
+                if (/for more information,?\s*visit\s*the\s*$/i.test(tip)) return false;
+                if (/visit the\s*$/i.test(tip)) return false;
+                if (/see the\s*$/i.test(tip)) return false;
+                if (tip.length < 10) return false;
+                // Skip URL fragments
+                if (/^org\/\d+\//.test(tip)) return false;
+                if (/^https?:\/\//.test(tip)) return false;
+                if (/docs\.moodle\.org/.test(lower)) return false;
+                return true;
+            });
+            
+            if (cleanTips.length > 0) {
+                html += '<div class="lms-tips-section">' +
+                        '<div class="lms-tips-title">Tips</div>';
+                for (var t = 0; t < cleanTips.length; t++) {
+                    html += '<p class="lms-tips-text">' + injectAdminLinks(cleanTips[t]) + '</p>';
+                }
+                html += '</div>';
+            }
+        }
+        
+        return html;
+    }
+    
+    function updateCreditsDisplay(newCredits) {
+        currentCredits = newCredits;
+        var display = document.getElementById('lms-credits-display');
+        if (display) {
+            display.textContent = newCredits.toLocaleString();
+        }
+        container.setAttribute('data-credits', newCredits);
+    }
+    
+    function performAISearch() {
+        console.log('[AI Moodle Support] Starting AI search...');
+        console.log('[AI Moodle Support] Current credits:', currentCredits);
+        
+        var input = document.getElementById('lms-ai-search-input');
+        var btn = document.getElementById('lms-ai-search-btn');
+        var responseDiv = document.getElementById('lms-ai-response');
+        var errorDiv = document.getElementById('lms-ai-error');
+        var explanationDiv = document.getElementById('lms-ai-explanation');
+        var stepsDiv = document.getElementById('lms-ai-steps');
+        var btnText = btn.querySelector('.lms-btn-text');
+        var btnLoading = btn.querySelector('.lms-btn-loading');
+        
+        var userQuery = input.value.trim();
+        if (!userQuery) {
+            showError('Please enter a question');
+            return;
+        }
+        
+        // Get role, version, and language context
+        var userRoleType = container.getAttribute('data-userroletype') || 'student';
+        var moodleVersionRaw = container.getAttribute('data-moodleversionraw') || '4.5';
+        var docsBaseUrl = container.getAttribute('data-docsbaseurl') || 'https://docs.moodle.org/405/en/';
+        var langSelect = document.getElementById('lms-language-select');
+        var selectedLanguage = langSelect ? langSelect.value : 'en';
+        
+        // Build clean, structured system prompt
+        var systemPrompt = '[SYSTEM INSTRUCTIONS]\n' +
+            'You are a Moodle expert. Provide clear, actionable instructions.\n\n' +
+            'USER CONTEXT:\n' +
+            '- Role: ' + userRoleType.toUpperCase() + '\n' +
+            '- Moodle Version: ' + moodleVersionRaw + '\n' +
+            '- Docs: ' + docsBaseUrl + '\n\n' +
+            'PERMISSIONS:\n' +
+            '- STUDENT: Cannot do admin/teacher tasks. Politely explain they need to contact their administrator.\n' +
+            '- TEACHER: Can manage their courses only, not site-wide settings.\n' +
+            '- ADMIN/MANAGER: Full access to all features.\n\n' +
+            'RESPONSE FORMAT - USE EXACTLY THIS STRUCTURE:\n\n' +
+            'OVERVIEW: [1-2 sentences explaining what this feature does]\n\n' +
+            'Step 1: [Action title - e.g., "Open the Cohorts page"]\n' +
+            'Go to Site administration > Users > Accounts > Cohorts\n\n' +
+            'Step 2: [Next action title]\n' +
+            '[Brief instruction]\n\n' +
+            'Step 3: [Next action title]\n' +
+            '[Brief instruction]\n\n' +
+            'TIP: [One helpful tip]\n\n' +
+            'RULES:\n' +
+            '- Each step must be ONE distinct action (not multiple)\n' +
+            '- Put the menu path IN the step, not as a separate step\n' +
+            '- NO redundant steps (don\'t say "Navigate to X" then "Go to X")\n' +
+            '- NO filler phrases like "certainly" or "I\'d be happy to"\n' +
+            '- Start directly with OVERVIEW:\n' +
+            '- Keep steps concise - max 3-5 steps for simple tasks\n' +
+            '- Include doc link: ' + docsBaseUrl + '\n\n' +
+            '[END INSTRUCTIONS]\n\n' +
+            'Question: ' + userQuery;
+        
+        var query = systemPrompt;
+        
+        if (currentCredits < 1) {
+            console.warn('[AI Moodle Support] Insufficient credits:', currentCredits);
+            showError('Insufficient credits. Please purchase more credits to use AI Search.');
+            return;
+        }
+        
+        responseDiv.style.display = 'none';
+        errorDiv.style.display = 'none';
+        
+        btn.disabled = true;
+        input.disabled = true;
+        btnText.style.display = 'none';
+        btnLoading.style.display = 'inline';
+        
+        var url = ajaxUrl + '?sesskey=' + encodeURIComponent(sessKey) + 
+                  '&action=search&query=' + encodeURIComponent(query) +
+                  '&language=' + encodeURIComponent(selectedLanguage);
+        
+        console.log('[AI Moodle Support] Fetching:', url);
+        
+        fetch(url, {
+            method: 'GET',
+            credentials: 'same-origin'
+        })
+        .then(function(response) {
+            return response.json();
+        })
+        .then(function(data) {
+            console.log('[AI Moodle Support] Response:', data);
+            
+            btn.disabled = false;
+            input.disabled = false;
+            btnText.style.display = 'inline';
+            btnLoading.style.display = 'none';
+            
+            if (data.success) {
+                console.log('[AI Moodle Support] Search successful, credits remaining:', data.credits_remaining);
+                var parsed = parseAIResponse(data.answer);
+                
+                explanationDiv.innerHTML = '';
+                stepsDiv.innerHTML = renderSteps(parsed);
+                
+                responseDiv.style.display = 'block';
+                
+                if (typeof data.credits_remaining !== 'undefined') {
+                    updateCreditsDisplay(data.credits_remaining);
+                }
+            } else {
+                console.error('[AI Moodle Support] Search failed:', data.message);
+                showError(data.message || data.error || 'Search failed');
+            }
+        })
+        .catch(function(err) {
+            console.error('[AI Moodle Support] Network error:', err);
+            btn.disabled = false;
+            input.disabled = false;
+            btnText.style.display = 'inline';
+            btnLoading.style.display = 'none';
+            showError('Network error. Please try again.');
+        });
+    }
+    
+    function showError(message) {
+        var errorDiv = document.getElementById('lms-ai-error');
+        var errorText = document.getElementById('lms-error-text');
+        errorText.textContent = message;
+        errorDiv.style.display = 'flex';
+    }
+    
+    // Voice recognition setup
+    var recognition = null;
+    var isListening = false;
+    
+    function setupVoiceRecognition() {
+        var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+            console.log('[AI Moodle Support] Speech recognition not supported');
+            var micBtn = document.getElementById('lms-mic-btn');
+            if (micBtn) {
+                micBtn.style.display = 'none';
+            }
+            return;
+        }
+        
+        recognition = new SpeechRecognition();
+        recognition.continuous = false;
+        recognition.interimResults = true;
+        recognition.lang = 'en-AU';
+        
+        recognition.onstart = function() {
+            console.log('[AI Moodle Support] Voice recognition started');
+            isListening = true;
+            var micBtn = document.getElementById('lms-mic-btn');
+            var micIcon = micBtn.querySelector('.lms-mic-icon');
+            var micListening = micBtn.querySelector('.lms-mic-listening');
+            micIcon.style.display = 'none';
+            micListening.style.display = 'inline';
+            micBtn.classList.add('is-listening');
+        };
+        
+        recognition.onresult = function(event) {
+            var transcript = '';
+            for (var i = event.resultIndex; i < event.results.length; i++) {
+                transcript += event.results[i][0].transcript;
+            }
+            var searchInput = document.getElementById('lms-ai-search-input');
+            if (searchInput) {
+                searchInput.value = transcript;
+            }
+        };
+        
+        recognition.onend = function() {
+            console.log('[AI Moodle Support] Voice recognition ended');
+            isListening = false;
+            var micBtn = document.getElementById('lms-mic-btn');
+            var micIcon = micBtn.querySelector('.lms-mic-icon');
+            var micListening = micBtn.querySelector('.lms-mic-listening');
+            micIcon.style.display = 'inline';
+            micListening.style.display = 'none';
+            micBtn.classList.remove('is-listening');
+        };
+        
+        recognition.onerror = function(event) {
+            console.error('[AI Moodle Support] Voice recognition error:', event.error);
+            isListening = false;
+            var micBtn = document.getElementById('lms-mic-btn');
+            var micIcon = micBtn.querySelector('.lms-mic-icon');
+            var micListening = micBtn.querySelector('.lms-mic-listening');
+            micIcon.style.display = 'inline';
+            micListening.style.display = 'none';
+            micBtn.classList.remove('is-listening');
+            
+            if (event.error === 'not-allowed') {
+                showError('Microphone access denied. Please allow microphone access in your browser.');
+            }
+        };
+    }
+    
+    function toggleVoiceRecognition() {
+        if (!recognition) {
+            showError('Voice recognition is not supported in your browser.');
+            return;
+        }
+        
+        if (isListening) {
+            recognition.stop();
+        } else {
+            recognition.start();
+        }
+    }
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        setupVoiceRecognition();
+        
+        var searchBtn = document.getElementById('lms-ai-search-btn');
+        var searchInput = document.getElementById('lms-ai-search-input');
+        var micBtn = document.getElementById('lms-mic-btn');
+        
+        if (searchBtn) {
+            searchBtn.addEventListener('click', performAISearch);
+        }
+        
+        if (searchInput) {
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performAISearch();
+                }
+            });
+        }
+        
+        if (micBtn) {
+            micBtn.addEventListener('click', toggleVoiceRecognition);
+        }
+        
+        var filterInput = document.getElementById('lms-filter-input');
+        if (filterInput) {
+            filterInput.addEventListener('input', function() {
+                var query = this.value.toLowerCase().trim();
+                var cards = document.querySelectorAll('.local-moodlesupport .lms-card');
+                cards.forEach(function(card) {
+                    var title = card.querySelector('.lms-card-title');
+                    var content = card.querySelector('.lms-card-content');
+                    var keywords = card.getAttribute('data-keywords') || '';
+                    var text = (title ? title.textContent : '') + ' ' + 
+                               (content ? content.textContent : '') + ' ' + 
+                               keywords;
+                    if (query === '' || text.toLowerCase().indexOf(query) !== -1) {
+                        card.style.display = '';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        }
+    });
+})();
+</script>

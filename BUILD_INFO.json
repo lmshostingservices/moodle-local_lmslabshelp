@@ -1,0 +1,9 @@
+{
+  "component": "local_moodlesupport",
+  "version": "1.66.3",
+  "numeric_version": "2026041100168",
+  "build_id": "97a9203754928a62",
+  "build_timestamp": "2026-04-11T00:00:00.000Z",
+  "folder": "local_moodlesupport",
+  "verification": "zip-structure-fix-v1.66.3"
+}
