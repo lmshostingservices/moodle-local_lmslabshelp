@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moodlesupport';
-$plugin->version   = 2026072300218;  // 2026-06-05, v1.66.7
+$plugin->version   = 2026072300;  // 2026-06-05, v1.66.7
 $plugin->requires = 2022041900; // Moodle 4.0+
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release   = '1.66.12'; // FIX-SEARCH: (1) Catch \Throwable instead of \Exception in ajax.php so PHP 7+ \Error types (class-not-found etc.) are caught and returned as JSON instead of propagating to Moodle AJAX error handler which produces {"error":"..."} without a "message" field, causing JS to show generic "Search failed". (2) Inline Moodle version detection from $CFG->release to remove content_manager autoload dependency. (3) Set CURLOPT_HTTPHEADER via setopt() for reliable JSON Content-Type. (4) Guard json_encode() failure. No DB schema changes. Savepoint 2026060500171.
+$plugin->release   = '1.66.13'; // FIX-SEARCH: (1) Catch \Throwable instead of \Exception in ajax.php so PHP 7+ \Error types (class-not-found etc.) are caught and returned as JSON instead of propagating to Moodle AJAX error handler which produces {"error":"..."} without a "message" field, causing JS to show generic "Search failed". (2) Inline Moodle version detection from $CFG->release to remove content_manager autoload dependency. (3) Set CURLOPT_HTTPHEADER via setopt() for reliable JSON Content-Type. (4) Guard json_encode() failure. No DB schema changes. Savepoint 2026060500171.
 $plugin->supported = [400, 500]; // Moodle 4.0 to 5.x
