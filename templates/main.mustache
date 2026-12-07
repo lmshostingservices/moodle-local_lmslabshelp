@@ -1,6 +1,35 @@
 {{!
-    AI Moodle Support - Main Template
-    v1.60.0 - Added AI Dashboard Block and Quick Links to plugin list (11 plugins total)
+    @template local_moodlesupport/main
+
+    AI Moodle Support main page.
+
+    Context variables required for this template:
+    * sitebase, sesskey, ajaxurl, adminpaths, pixurl, docsbaseurl - Page data for the JavaScript.
+    * credits, creditsraw - Credit balance.
+    * userrole, userroletype, isadmin, isteacher, isstudent - Current user's role.
+    * moodleversion, moodleversionraw - Site Moodle version.
+    * plugins - LMS Labs plugins and their install state.
+
+    Example context (json):
+    {
+        "sitebase": "https://example.com",
+        "sesskey": "abc123",
+        "ajaxurl": "https://example.com/local/moodlesupport/ajax.php",
+        "adminpaths": "[]",
+        "pixurl": "https://example.com/pix",
+        "docsbaseurl": "https://lms-labs.com/docs",
+        "credits": "100",
+        "creditsraw": 100,
+        "userrole": "Administrator",
+        "userroletype": "admin",
+        "isadmin": true,
+        "isteacher": false,
+        "isstudent": false,
+        "moodleversion": "5.3",
+        "moodleversionraw": "2026100500",
+        "plugins": [],
+        "hascredentials": true
+    }
 }}
 <div class="local-moodlesupport" 
      data-sitebase="{{sitebase}}" 
