@@ -19,28 +19,35 @@
  *
  * @package    local_moodlesupport
  * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace local_moodlesupport;
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * Capability helper.
+ *
+ * @package    local_moodlesupport
+ */
 class capability_helper {
-    
+    /**
+     * Get user role type.
+     *
+     * @return string
+     */
     public static function get_user_role_type(): string {
         global $USER;
-        
+
         $systemcontext = \context_system::instance();
-        
+
         if (is_siteadmin($USER->id)) {
             return 'admin';
         }
-        
+
         if (has_capability('moodle/course:create', $systemcontext)) {
             return 'manager';
         }
-        
+
         $courses = enrol_get_users_courses($USER->id, true);
         foreach ($courses as $course) {
             $coursecontext = \context_course::instance($course->id);
@@ -51,17 +58,22 @@ class capability_helper {
                 return 'teacher';
             }
         }
-        
+
         if (!empty($courses)) {
             return 'student';
         }
-        
+
         return 'guest';
     }
-    
+
+    /**
+     * Get task capability map.
+     *
+     * @return array
+     */
     public static function get_task_capability_map(): array {
         return [
-            // Admin-only tasks (site config)
+            // Admin-only tasks (site config).
             'admin_guide' => 'moodle/site:config',
             'installation_guide' => 'moodle/site:config',
             'add_users' => 'moodle/user:create',
@@ -96,8 +108,8 @@ class capability_helper {
             'ai_text_generation' => 'moodle/site:config',
             'ai_image_generation' => 'moodle/site:config',
             'mobile_admin' => 'moodle/site:config',
-            
-            // Teacher/Manager tasks (course management)
+
+            // Teacher/Manager tasks (course management).
             'teacher_guide' => 'moodle/course:update',
             'setup_course' => 'moodle/course:update',
             'add_students' => 'enrol/manual:enrol',
@@ -136,8 +148,8 @@ class capability_helper {
             'grade_students' => 'mod/assign:grade',
             'view_reports' => 'moodle/course:viewparticipants',
             'mobile_courses' => 'moodle/course:update',
-            
-            // Anyone can view these (null = no capability check)
+
+            // Anyone can view these (null = no capability check).
             'features' => null,
             'student_guide' => null,
             'new_students' => null,
@@ -156,29 +168,36 @@ class capability_helper {
             'message_users' => null,
         ];
     }
-    
+
+    /**
+     * Can user do task.
+     *
+     * @param string $taskkey
+     * @param \context|null $context
+     * @return bool
+     */
     public static function can_user_do_task(string $taskkey, ?\context $context = null): bool {
         global $USER;
-        
+
         $capmap = self::get_task_capability_map();
-        
-        // If task is not in the map, deny by default (strict filtering)
+
+        // If task is not in the map, deny by default (strict filtering).
         if (!isset($capmap[$taskkey])) {
             return false;
         }
-        
+
         $capability = $capmap[$taskkey];
-        
-        // null means anyone can access this task
+
+        // Null means anyone can access this task.
         if ($capability === null) {
             return true;
         }
-        
+
         if ($context === null) {
             $context = \context_system::instance();
         }
-        
-        // For course-level capabilities, check if user has it in ANY enrolled course
+
+        // For course-level capabilities, check if user has it in ANY enrolled course.
         $courselevelcaps = [
             'moodle/course:update', 'moodle/course:manageactivities', 'moodle/course:managefiles',
             'moodle/course:viewparticipants', 'enrol/manual:enrol', 'mod/assign:grade',
@@ -189,13 +208,13 @@ class capability_helper {
             'report/completion:view', 'report/outline:view', 'moodle/backup:backupcourse',
             'moodle/restore:restorecourse',
         ];
-        
-        // First check system context
+
+        // First check system context.
         if (has_capability($capability, $context)) {
             return true;
         }
-        
-        // For course-level capabilities, check enrolled courses
+
+        // For course-level capabilities, check enrolled courses.
         if (in_array($capability, $courselevelcaps)) {
             $courses = enrol_get_users_courses($USER->id, true);
             foreach ($courses as $course) {
@@ -205,23 +224,36 @@ class capability_helper {
                 }
             }
         }
-        
+
         return false;
     }
-    
+
+    /**
+     * Filter tasks by permission.
+     *
+     * @param array $tasks
+     * @param \context|null $context
+     * @return array
+     */
     public static function filter_tasks_by_permission(array $tasks, ?\context $context = null): array {
         $filtered = [];
-        
+
         foreach ($tasks as $task) {
             $taskkey = is_object($task) ? $task->taskkey : ($task['taskkey'] ?? '');
             if (self::can_user_do_task($taskkey, $context)) {
                 $filtered[] = $task;
             }
         }
-        
+
         return $filtered;
     }
-    
+
+    /**
+     * Get role display name.
+     *
+     * @param string $roletype
+     * @return string
+     */
     public static function get_role_display_name(string $roletype): string {
         $names = [
             'admin' => 'Site Administrator',

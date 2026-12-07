@@ -37,7 +37,6 @@ use external_single_structure;
  * External function to consume credits for feature usage.
  */
 class consume_credit extends external_api {
-    
     /**
      * Define parameters for execute function.
      *
@@ -49,7 +48,7 @@ class consume_credit extends external_api {
             'moodlepath' => new external_value(PARAM_URL, 'The Moodle path being accessed'),
         ]);
     }
-    
+
     /**
      * Execute credit consumption.
      *
@@ -59,12 +58,12 @@ class consume_credit extends external_api {
      */
     public static function execute(string $taskkey, string $moodlepath): array {
         global $CFG, $USER, $DB;
-        
+
         $params = self::validate_parameters(self::execute_parameters(), [
             'taskkey' => $taskkey,
             'moodlepath' => $moodlepath,
         ]);
-        
+
         $context = \context_system::instance();
         self::validate_context($context);
         require_capability('local/moodlesupport:view', $context);
@@ -72,13 +71,13 @@ class consume_credit extends external_api {
         // SESSION LOCK: Release before external credit-consumption API call.
         \core\session\manager::write_close();
 
-        // v1.61.0: Explicitly include aiconfig lib.php if available
+        // V1.61.0: Explicitly include aiconfig lib.php if available.
         $aiconfiglib = $CFG->dirroot . '/local/aiconfig/lib.php';
         if (file_exists($aiconfiglib)) {
             require_once($aiconfiglib);
         }
-        
-        // Priority 1: Central Config (recommended for multi-plugin setups)
+
+        // Priority 1: Central Config (recommended for multi-plugin setups).
         $siteid = '';
         $apikey = '';
         if (function_exists('local_aiconfig_get_siteid')) {
@@ -87,15 +86,15 @@ class consume_credit extends external_api {
         if (function_exists('local_aiconfig_get_apikey')) {
             $apikey = trim(local_aiconfig_get_apikey() ?? '');
         }
-        
-        // Priority 2: Plugin settings as fallback
+
+        // Priority 2: Plugin settings as fallback.
         if (empty($siteid)) {
             $siteid = trim(get_config('local_moodlesupport', 'siteid') ?? '');
         }
         if (empty($apikey)) {
             $apikey = trim(get_config('local_moodlesupport', 'apikey') ?? '');
         }
-        
+
         if (empty($siteid) || empty($apikey)) {
             return [
                 'success' => false,
@@ -103,15 +102,15 @@ class consume_credit extends external_api {
                 'credits_remaining' => 0,
             ];
         }
-        
-        // FIXED: Correct endpoint and parameter names
+
+        // FIXED: Correct endpoint and parameter names.
         $apiurl = 'https://lms-labs.com/api/consume-credit';
-        
+
         $postdata = json_encode([
-            'siteId' => $siteid,      // FIXED: was siteUrl
+            'siteId' => $siteid, // FIXED: was siteUrl.
             'apiKey' => $apikey,
-            'amount' => 1,            // FIXED: was credits
-            'usageType' => 'grade',   // FIXED: was feature
+            'amount' => 1, // FIXED: was credits.
+            'usageType' => 'grade', // FIXED: was feature.
             'metadata' => [
                 'feature' => 'moodlesupport',
                 'taskkey' => $params['taskkey'],
@@ -120,17 +119,17 @@ class consume_credit extends external_api {
                 'username' => $USER->username,
             ],
         ]);
-        
+
         $curl = new \curl();
         $curl->setopt(['CURLOPT_TIMEOUT' => 10]);
         $curl->setHeader(['Content-Type: application/json']);
         $response = $curl->post($apiurl, $postdata);
         $httpcode = $curl->info['http_code'];
-        
+
         if ($httpcode === 200) {
             $data = json_decode($response, true);
-            
-            // FIXED: Check 'ok' field (not just assume success) and use 'credits' field
+
+            // FIXED: Check 'ok' field (not just assume success) and use 'credits' field.
             if (!empty($data['ok'])) {
                 // Log the credit consumption locally.
                 $log = new \stdClass();
@@ -140,14 +139,14 @@ class consume_credit extends external_api {
                 $log->credits = 1;
                 $log->timecreated = time();
                 $DB->insert_record('local_moodlesupport_credits', $log);
-                
+
                 return [
                     'success' => true,
                     'message' => 'Credit consumed',
-                    'credits_remaining' => $data['credits'] ?? 0,  // FIXED: was creditsRemaining
+                    'credits_remaining' => $data['credits'] ?? 0, // FIXED: was creditsRemaining.
                 ];
             } else {
-                // Insufficient credits or other error
+                // Insufficient credits or other error.
                 return [
                     'success' => false,
                     'message' => $data['error'] ?? 'Failed to consume credit',
@@ -155,14 +154,14 @@ class consume_credit extends external_api {
                 ];
             }
         }
-        
+
         return [
             'success' => false,
             'message' => 'Failed to consume credit',
             'credits_remaining' => 0,
         ];
     }
-    
+
     /**
      * Define return structure.
      *

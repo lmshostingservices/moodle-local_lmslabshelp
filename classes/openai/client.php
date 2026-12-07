@@ -32,30 +32,29 @@ require_once($CFG->libdir . '/filelib.php');
  * Client class for communicating with Essay Grader AI API.
  */
 class client {
-    
     /** @var string Site ID for authentication */
     private $siteid;
-    
+
     /** @var string API key for authentication */
     private $apikey;
-    
+
     /** @var string Base API endpoint */
     private $endpoint = 'https://lms-labs.com/api/moodle';
-    
+
     /**
      * Constructor - loads configuration from Moodle settings.
      * Uses central config first, then fallback to plugin-specific settings.
      */
     public function __construct() {
         global $CFG;
-        
-        // v1.61.0: Explicitly include aiconfig lib.php if available
+
+        // V1.61.0: Explicitly include aiconfig lib.php if available.
         $aiconfiglib = $CFG->dirroot . '/local/aiconfig/lib.php';
         if (file_exists($aiconfiglib)) {
             require_once($aiconfiglib);
         }
-        
-        // Priority 1: Central Config (recommended for multi-plugin setups)
+
+        // Priority 1: Central Config (recommended for multi-plugin setups).
         $this->siteid = '';
         $this->apikey = '';
         if (function_exists('local_aiconfig_get_siteid')) {
@@ -64,8 +63,8 @@ class client {
         if (function_exists('local_aiconfig_get_apikey')) {
             $this->apikey = trim(local_aiconfig_get_apikey() ?? '');
         }
-        
-        // Priority 2: Plugin settings as fallback
+
+        // Priority 2: Plugin settings as fallback.
         if (empty($this->siteid)) {
             $this->siteid = trim(get_config('local_moodlesupport', 'siteid') ?? '');
         }
@@ -73,7 +72,7 @@ class client {
             $this->apikey = trim(get_config('local_moodlesupport', 'apikey') ?? '');
         }
     }
-    
+
     /**
      * Check if the plugin is properly configured.
      *
@@ -82,7 +81,7 @@ class client {
     public function is_configured(): bool {
         return !empty($this->siteid) && !empty($this->apikey);
     }
-    
+
     /**
      * Generate support content using Essay Grader AI service.
      *
@@ -93,9 +92,9 @@ class client {
             debugging('AI Moodle Support: Plugin not configured (missing Site ID or API Key)', DEBUG_DEVELOPER);
             return null;
         }
-        
+
         $versioninfo = \local_moodlesupport\content_manager::get_moodle_version_info();
-        
+
         $postdata = [
             'siteUrl' => $this->siteid,
             'apiKey' => $this->apikey,
@@ -105,9 +104,9 @@ class client {
             'isMoodle5' => $versioninfo['is_moodle5'],
             'isMoodle45' => $versioninfo['is_moodle45'],
         ];
-        
+
         $url = $this->endpoint . '/moodlesupport/generate';
-        
+
         // Release session lock before long-running API call to prevent blocking other requests.
         \core\session\manager::write_close();
 
@@ -117,21 +116,21 @@ class client {
         $response = $curl->post($url, json_encode($postdata));
         $httpcode = $curl->info['http_code'];
         $error = $curl->error;
-        
+
         if ($httpcode !== 200) {
             debugging('AI Moodle Support API error (HTTP ' . $httpcode . '): ' . $response, DEBUG_DEVELOPER);
             return null;
         }
-        
+
         $result = json_decode($response, true);
         if (!$result || !isset($result['success']) || !$result['success']) {
             debugging('AI Moodle Support API returned invalid response', DEBUG_DEVELOPER);
             return null;
         }
-        
+
         return $result['content'] ?? null;
     }
-    
+
     /**
      * Get current credit balance.
      *
@@ -145,19 +144,19 @@ class client {
                 'message' => get_string('not_configured', 'local_moodlesupport'),
             ];
         }
-        
+
         $url = $this->endpoint . '/credits?' . http_build_query([
             'siteUrl' => $this->siteid,
             'apiKey' => $this->apikey,
         ]);
-        
+
         \core\session\manager::write_close();
         $curl = new \curl();
         $curl->setopt(['CURLOPT_TIMEOUT' => 10]);
         $curl->setHeader(['Content-Type: application/json']);
         $response = $curl->get($url);
         $httpcode = $curl->info['http_code'];
-        
+
         if ($httpcode === 200) {
             $data = json_decode($response, true);
             return [
@@ -166,14 +165,14 @@ class client {
                 'message' => 'Credits retrieved',
             ];
         }
-        
+
         return [
             'success' => false,
             'credits' => 0,
             'message' => 'Failed to retrieve credits',
         ];
     }
-    
+
     /**
      * Consume credits for a feature usage.
      *
@@ -184,7 +183,7 @@ class client {
      */
     public function consume_credit(string $taskkey, string $moodlepath, int $credits = 1): array {
         global $USER;
-        
+
         if (!$this->is_configured()) {
             return [
                 'success' => false,
@@ -192,13 +191,13 @@ class client {
                 'credits_remaining' => 0,
             ];
         }
-        
-        // FIXED: Correct endpoint and parameter names
+
+        // FIXED: Correct endpoint and parameter names.
         $postdata = [
-            'siteId' => $this->siteid,      // FIXED: was siteUrl
+            'siteId' => $this->siteid, // FIXED: was siteUrl.
             'apiKey' => $this->apikey,
-            'amount' => $credits,            // FIXED: was credits
-            'usageType' => 'grade',          // FIXED: was feature
+            'amount' => $credits, // FIXED: was credits.
+            'usageType' => 'grade', // FIXED: was feature.
             'metadata' => [
                 'feature' => 'moodlesupport',
                 'taskkey' => $taskkey,
@@ -207,20 +206,20 @@ class client {
                 'username' => $USER->username,
             ],
         ];
-        
-        // FIXED: Correct endpoint
+
+        // FIXED: Correct endpoint.
         $url = 'https://lms-labs.com/api/consume-credit';
-        
+
         \core\session\manager::write_close();
         $curl = new \curl();
         $curl->setopt(['CURLOPT_TIMEOUT' => 10]);
         $curl->setHeader(['Content-Type: application/json']);
         $response = $curl->post($url, json_encode($postdata));
         $httpcode = $curl->info['http_code'];
-        
+
         if ($httpcode === 200) {
             $data = json_decode($response, true);
-            // FIXED: Check 'ok' field and use 'credits' for remaining
+            // FIXED: Check 'ok' field and use 'credits' for remaining.
             if (!empty($data['ok'])) {
                 return [
                     'success' => true,
@@ -235,7 +234,7 @@ class client {
                 ];
             }
         }
-        
+
         return [
             'success' => false,
             'message' => 'Failed to consume credit',

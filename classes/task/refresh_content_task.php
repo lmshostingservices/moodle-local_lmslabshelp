@@ -19,32 +19,40 @@
  *
  * @package    local_moodlesupport
  * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace local_moodlesupport\task;
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * Refresh content task.
+ *
+ * @package    local_moodlesupport
+ */
 class refresh_content_task extends \core\task\scheduled_task {
-    
+    /**
+     * Get name.
+     */
     public function get_name() {
         return get_string('task_refresh_content', 'local_moodlesupport');
     }
-    
+
+    /**
+     * Execute.
+     */
     public function execute() {
         $frequency = get_config('local_moodlesupport', 'refresh_frequency');
-        
+
         if ($frequency === 'manual') {
             mtrace('Moodle Support: Content refresh set to manual, skipping.');
             return;
         }
-        
+
         $lastgenerated = \local_moodlesupport\content_manager::get_last_generated();
-        
+
         if ($lastgenerated) {
             $dayselapsed = (time() - $lastgenerated) / DAYSECS;
-            
+
             $shouldrefresh = false;
             switch ($frequency) {
                 case 'daily':
@@ -57,22 +65,22 @@ class refresh_content_task extends \core\task\scheduled_task {
                     $shouldrefresh = $dayselapsed >= 30;
                     break;
             }
-            
+
             if (!$shouldrefresh) {
                 mtrace('Moodle Support: Content is still fresh, skipping refresh.');
                 return;
             }
         }
-        
+
         mtrace('Moodle Support: Refreshing content from AI...');
-        
+
         $success = \local_moodlesupport\content_manager::regenerate_from_ai();
-        
+
         if ($success) {
             mtrace('Moodle Support: Content refreshed successfully.');
         } else {
             mtrace('Moodle Support: Failed to refresh content. API may be unavailable.');
-            
+
             if (get_config('local_moodlesupport', 'use_fallback')) {
                 if (!\local_moodlesupport\content_manager::get_last_generated()) {
                     mtrace('Moodle Support: Seeding fallback content.');

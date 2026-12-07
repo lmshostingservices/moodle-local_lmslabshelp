@@ -19,17 +19,20 @@
  *
  * @package    local_moodlesupport
  * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace local_moodlesupport;
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * Plugin detector.
+ *
+ * @package    local_moodlesupport
+ */
 class plugin_detector {
-    
-    private static $essaygrader_plugins = [
-        // ===== READY PLUGINS (shown in help interface) =====
+    /** @var array Essay grader plugins shown in the help interface. */
+    private static $essaygraderplugins = [
+        // READY PLUGINS (shown in help interface).
         'quiz_aigrader' => [
             'name' => 'AI Essay Grader',
             'type' => 'Quiz Report',
@@ -155,7 +158,8 @@ class plugin_detector {
             'type' => 'Block Plugin',
             'docs_url' => 'https://lms-labs.com/docs/my-progress',
             'settings_path' => '/blocks/my_progress/',
-            'description' => 'Premium student progress dashboard with course completion tracking, activity status, and motivational labels.',
+            'description' => 'Premium student progress dashboard with course completion tracking, activity' .
+                ' status, and motivational labels.',
             'icon' => 'fa-chart-line',
             'color' => 'green',
             'status' => 'ready',
@@ -190,13 +194,14 @@ class plugin_detector {
             'color' => 'indigo',
             'status' => 'ready',
         ],
-        // ===== TESTING PLUGINS (hidden from help interface) =====
+        // TESTING PLUGINS (hidden from help interface).
         'mod_aiquiz' => [
             'name' => 'AI Quiz',
             'type' => 'Activity Module',
             'docs_url' => 'https://lms-labs.com/docs/ai-quiz',
             'settings_path' => '/mod/aiquiz/',
-            'description' => 'AI-powered quiz activity with 5 question types, webcam proctoring, security features, and detailed analytics.',
+            'description' => 'AI-powered quiz activity with 5 question types, webcam proctoring, security' .
+                ' features, and detailed analytics.',
             'icon' => 'fa-list-check',
             'color' => 'blue',
             'status' => 'testing',
@@ -216,7 +221,8 @@ class plugin_detector {
             'type' => 'Quiz Access Rule',
             'docs_url' => 'https://lms-labs.com/docs/webcam-proctoring',
             'settings_path' => '/mod/quiz/accessrule/webcamproctor/',
-            'description' => 'AI-powered webcam proctoring with GPT-4o Vision face matching, configurable intervals, and teacher notifications.',
+            'description' => 'AI-powered webcam proctoring with GPT-4o Vision face matching, configurable' .
+                ' intervals, and teacher notifications.',
             'icon' => 'fa-camera',
             'color' => 'cyan',
             'status' => 'testing',
@@ -236,7 +242,8 @@ class plugin_detector {
             'type' => 'Activity Module',
             'docs_url' => 'https://lms-labs.com/docs/ai-video-conference',
             'settings_path' => '/mod/aivideoconf/',
-            'description' => 'AI-powered video conferencing with LiveKit integration, real-time transcription, and attendance tracking.',
+            'description' => 'AI-powered video conferencing with LiveKit integration, real-time transcription,' .
+                ' and attendance tracking.',
             'icon' => 'fa-video',
             'color' => 'purple',
             'status' => 'testing',
@@ -246,7 +253,8 @@ class plugin_detector {
             'type' => 'Local Plugin',
             'docs_url' => 'https://lms-labs.com/docs/training-matrix',
             'settings_path' => '/local/trainingmatrix/',
-            'description' => 'Human Capital Management for staff competency tracking with AI-powered competency generation (10 credits per position).',
+            'description' => 'Human Capital Management for staff competency tracking with AI-powered competency' .
+                ' generation (10 credits per position).',
             'icon' => 'fa-users',
             'color' => 'purple',
             'status' => 'testing',
@@ -286,13 +294,15 @@ class plugin_detector {
             'type' => 'Assignment Feedback',
             'docs_url' => 'https://lms-labs.com/docs/ai-pdf-grader',
             'settings_path' => '/mod/assign/feedback/aipdf/',
-            'description' => 'Complete assignment feedback plugin with SVG-based PDF annotation tools and AI-powered feedback improvement.',
+            'description' => 'Complete assignment feedback plugin with SVG-based PDF annotation tools and' .
+                ' AI-powered feedback improvement.',
             'icon' => 'fa-file-pdf',
             'color' => 'red',
             'status' => 'testing',
         ],
     ];
-    
+
+    /** @var array Course builder plugins. */
     private static $cbplugins = [
         'mod_textandimage' => [
             'name' => 'Text and Image',
@@ -351,17 +361,22 @@ class plugin_detector {
             'icon' => 'fa-timeline',
         ],
     ];
-    
+
+    /**
+     * Get cbplugins installed.
+     *
+     * @return array
+     */
     public static function get_cbplugins_installed(): array {
         $pluginman = \core_plugin_manager::instance();
         $allplugins = $pluginman->get_plugins();
-        
+
         $installed = [];
-        
+
         foreach ($allplugins as $type => $plugins) {
             foreach ($plugins as $name => $plugininfo) {
                 $component = $type . '_' . $name;
-                
+
                 if (isset(self::$cbplugins[$component])) {
                     global $CFG;
                     $cbinfo = self::$cbplugins[$component];
@@ -378,26 +393,31 @@ class plugin_detector {
                 }
             }
         }
-        
+
         return $installed;
     }
-    
+
+    /**
+     * Get installed plugins.
+     *
+     * @return array
+     */
     public static function get_installed_plugins(): array {
         global $CFG;
-        
+
         $pluginman = \core_plugin_manager::instance();
         $allplugins = $pluginman->get_plugins();
-        
+
         $installed = [];
-        
+
         foreach ($allplugins as $type => $plugins) {
             foreach ($plugins as $name => $plugininfo) {
                 if ($plugininfo->is_standard()) {
                     continue;
                 }
-                
+
                 $component = $type . '_' . $name;
-                
+
                 $info = [
                     'component' => $component,
                     'name' => $plugininfo->displayname,
@@ -405,7 +425,7 @@ class plugin_detector {
                     'type_name' => self::get_plugin_type_name($type),
                     'version' => $plugininfo->versiondb ?? $plugininfo->versiondisk ?? 'Unknown',
                     'release' => $plugininfo->release ?? '',
-                    'is_essaygrader' => isset(self::$essaygrader_plugins[$component]),
+                    'is_essaygrader' => isset(self::$essaygraderplugins[$component]),
                     'root_dir' => $plugininfo->rootdir ?? '',
                     'settings_url' => '',
                     'docs_url' => '',
@@ -413,9 +433,9 @@ class plugin_detector {
                     'icon' => 'fa-puzzle-piece',
                     'color' => 'gray',
                 ];
-                
+
                 if ($info['is_essaygrader']) {
-                    $eginfo = self::$essaygrader_plugins[$component];
+                    $eginfo = self::$essaygraderplugins[$component];
                     $info['name'] = $eginfo['name'];
                     $info['type_name'] = $eginfo['type'];
                     $info['docs_url'] = $eginfo['docs_url'];
@@ -426,31 +446,47 @@ class plugin_detector {
                 } else {
                     $info['settings_url'] = self::get_plugin_settings_url($type, $name);
                 }
-                
+
                 $installed[] = $info;
             }
         }
-        
+
         usort($installed, function ($a, $b) {
             if ($a['is_essaygrader'] !== $b['is_essaygrader']) {
                 return $b['is_essaygrader'] - $a['is_essaygrader'];
             }
             return strcmp($a['name'], $b['name']);
         });
-        
+
         return $installed;
     }
-    
+
+    /**
+     * Get essaygrader plugins.
+     *
+     * @return array
+     */
     public static function get_essaygrader_plugins(): array {
         $installed = self::get_installed_plugins();
         return array_filter($installed, fn($p) => $p['is_essaygrader']);
     }
-    
+
+    /**
+     * Get thirdparty plugins.
+     *
+     * @return array
+     */
     public static function get_thirdparty_plugins(): array {
         $installed = self::get_installed_plugins();
         return array_filter($installed, fn($p) => !$p['is_essaygrader']);
     }
-    
+
+    /**
+     * Get plugin type name.
+     *
+     * @param string $type
+     * @return string
+     */
     private static function get_plugin_type_name(string $type): string {
         $types = [
             'mod' => 'Activity Module',
@@ -474,13 +510,20 @@ class plugin_detector {
             'gradeexport' => 'Grade Export',
             'gradereport' => 'Grade Report',
         ];
-        
+
         return $types[$type] ?? ucfirst($type);
     }
-    
+
+    /**
+     * Get plugin settings url.
+     *
+     * @param string $type
+     * @param string $name
+     * @return string
+     */
     private static function get_plugin_settings_url(string $type, string $name): string {
         global $CFG;
-        
+
         $paths = [
             'mod' => '/mod/' . $name . '/settings.php',
             'block' => '/blocks/' . $name . '/settings.php',
@@ -491,23 +534,29 @@ class plugin_detector {
             'report' => '/report/' . $name . '/',
             'tool' => '/admin/tool/' . $name . '/',
         ];
-        
+
         if (isset($paths[$type])) {
             return $CFG->wwwroot . $paths[$type];
         }
-        
+
         return $CFG->wwwroot . '/admin/settings.php?section=' . $type . '_' . $name;
     }
-    
+
+    /**
+     * Get plugin info for ai.
+     *
+     * @param string $component
+     * @return array|null
+     */
     public static function get_plugin_info_for_ai(string $component): ?array {
         $installed = self::get_installed_plugins();
-        
+
         foreach ($installed as $plugin) {
             if ($plugin['component'] === $component) {
                 return $plugin;
             }
         }
-        
+
         return null;
     }
 }

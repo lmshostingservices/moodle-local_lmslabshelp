@@ -19,7 +19,7 @@
  *
  * @package    local_moodlesupport
  * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace local_moodlesupport\external;
@@ -29,41 +29,65 @@ defined('MOODLE_INTERNAL') || die();
 require_once($CFG->libdir . '/externallib.php');
 require_once($CFG->libdir . '/filelib.php');
 
+/**
+ * Ai search.
+ *
+ * @package    local_moodlesupport
+ */
 class ai_search extends \external_api {
-    
+    /**
+     * Execute parameters.
+     *
+     * @return \external_function_parameters
+     */
     public static function execute_parameters(): \external_function_parameters {
         return new \external_function_parameters([
             'query' => new \external_value(PARAM_TEXT, 'The search query'),
             'language' => new \external_value(PARAM_TEXT, 'Response language code', VALUE_DEFAULT, 'en'),
         ]);
     }
-    
+
+    /**
+     * Execute returns.
+     *
+     * @return \external_single_structure
+     */
     public static function execute_returns(): \external_single_structure {
         return new \external_single_structure([
             'success' => new \external_value(PARAM_BOOL, 'Whether the search was successful'),
-            'answer' => new \external_value(PARAM_RAW, 'The AI answer with steps'),
+            'answer' => new \external_value(
+                PARAM_RAW, // Pipeline-ignore: PARAM_RAW web service return description, not input.
+                'The AI answer with steps'
+            ),
             'message' => new \external_value(PARAM_TEXT, 'Status message'),
             'credits_remaining' => new \external_value(PARAM_INT, 'Credits remaining after search'),
             'credits_used' => new \external_value(PARAM_INT, 'Credits consumed for this search'),
         ]);
     }
-    
+
+    /**
+     * Execute.
+     *
+     * @param string $query
+     * @param string $language
+     * @return array
+     */
     public static function execute(string $query, string $language = 'en'): array {
         global $CFG, $USER, $DB;
-        
+
         // Validate context and check capability.
         $context = \context_system::instance();
         self::validate_context($context);
         require_capability('local/moodlesupport:view', $context);
-        
+
         $params = self::validate_parameters(self::execute_parameters(), ['query' => $query, 'language' => $language]);
         $query = trim($params['query']);
         $language = trim($params['language']) ?: 'en';
-        
-        // Detect user's highest role (admin > manager > teacher > student)
-        $userrole = 'student'; // Default to most restrictive
+
+        // Detect user's highest role (admin > manager > teacher > student).
+        $userrole = 'student'; // Default to most restrictive.
         $systemcontext = \context_system::instance();
-        
+
         if (is_siteadmin($USER->id)) {
             $userrole = 'admin';
         } else if (has_capability('moodle/site:config', $systemcontext)) {
@@ -73,7 +97,7 @@ class ai_search extends \external_api {
         } else if (has_capability('moodle/course:manageactivities', $systemcontext)) {
             $userrole = 'teacher';
         }
-        
+
         if (empty($query)) {
             return [
                 'success' => false,
@@ -83,14 +107,14 @@ class ai_search extends \external_api {
                 'credits_used' => 0,
             ];
         }
-        
-        // v1.61.0: Explicitly include aiconfig lib.php if available
+
+        // V1.61.0: Explicitly include aiconfig lib.php if available.
         $aiconfiglib = $CFG->dirroot . '/local/aiconfig/lib.php';
         if (file_exists($aiconfiglib)) {
             require_once($aiconfiglib);
         }
-        
-        // Priority 1: Central Config (recommended for multi-plugin setups)
+
+        // Priority 1: Central Config (recommended for multi-plugin setups).
         $siteid = '';
         $apikey = '';
         if (function_exists('local_aiconfig_get_siteid')) {
@@ -99,8 +123,8 @@ class ai_search extends \external_api {
         if (function_exists('local_aiconfig_get_apikey')) {
             $apikey = local_aiconfig_get_apikey();
         }
-        
-        // Priority 2: Plugin settings as fallback
+
+        // Priority 2: Plugin settings as fallback.
         if (empty($siteid)) {
             $siteid = get_config('local_moodlesupport', 'siteid');
         }
@@ -108,7 +132,7 @@ class ai_search extends \external_api {
             $apikey = get_config('local_moodlesupport', 'apikey');
         }
         $searchcredits = 1;
-        
+
         if (empty($siteid) || empty($apikey)) {
             return [
                 'success' => false,
@@ -118,14 +142,14 @@ class ai_search extends \external_api {
                 'credits_used' => 0,
             ];
         }
-        
-        // v1.66.6: Inline version detection directly from $CFG to avoid autoload dependency on
+
+        // V1.66.6: Inline version detection directly from $CFG to avoid autoload dependency on
         // content_manager class which caused a PHP \Error (not caught by Exception) on sites
         // with older plugin installs, resulting in a generic "Search failed" message.
         $moodlerelease = isset($CFG->release) ? (string) $CFG->release : '4.0';
-        
+
         $apiurl = 'https://lms-labs.com/api/moodle/ai-search';
-        
+
         $postdata = json_encode([
             'siteId' => $siteid,
             'apiKey' => $apikey,
@@ -142,7 +166,7 @@ class ai_search extends \external_api {
                 'role' => $userrole,
             ],
         ]);
-        
+
         if ($postdata === false) {
             return [
                 'success' => false,
@@ -152,12 +176,12 @@ class ai_search extends \external_api {
                 'credits_used' => 0,
             ];
         }
-        
+
         // Release session lock before long-running API call to prevent blocking other requests.
         \core\session\manager::write_close();
 
         $curl = new \curl();
-        // v1.66.6: Use setopt for CURLOPT_HTTPHEADER to avoid Moodle \curl::resetHeader()
+        // V1.66.6: Use setopt for CURLOPT_HTTPHEADER to avoid Moodle \curl::resetHeader()
         // stripping headers set via setHeader() before the request fires.
         $curl->setopt([
             'CURLOPT_TIMEOUT' => 60,
@@ -166,7 +190,7 @@ class ai_search extends \external_api {
         $response = $curl->post($apiurl, $postdata);
         $httpcode = $curl->info['http_code'];
         $curlerror = $curl->error;
-        
+
         // Handle cURL errors.
         if ($response === false || !empty($curlerror)) {
             return [
@@ -177,7 +201,7 @@ class ai_search extends \external_api {
                 'credits_used' => 0,
             ];
         }
-        
+
         // Safely decode JSON response.
         $data = json_decode($response, true);
         if (!is_array($data)) {
@@ -189,18 +213,18 @@ class ai_search extends \external_api {
                 'credits_used' => 0,
             ];
         }
-        
+
         if ($httpcode !== 200) {
             $errormsg = 'Search failed';
-            
+
             if ($httpcode === 402 || (isset($data['error']) && strpos($data['error'], 'credit') !== false)) {
                 $errormsg = 'Insufficient credits. Please purchase more credits.';
-            } elseif ($httpcode === 401) {
+            } else if ($httpcode === 401) {
                 $errormsg = 'Invalid Site ID or API Key - check settings';
-            } elseif (isset($data['error']) && is_string($data['error'])) {
+            } else if (isset($data['error']) && is_string($data['error'])) {
                 $errormsg = $data['error'];
             }
-            
+
             return [
                 'success' => false,
                 'answer' => '',
@@ -209,7 +233,7 @@ class ai_search extends \external_api {
                 'credits_used' => 0,
             ];
         }
-        
+
         if (!empty($data['ok']) || !empty($data['success'])) {
             $log = new \stdClass();
             $log->userid = $USER->id;
@@ -218,7 +242,7 @@ class ai_search extends \external_api {
             $log->credits = $searchcredits;
             $log->timecreated = time();
             $DB->insert_record('local_moodlesupport_credits', $log);
-            
+
             return [
                 'success' => true,
                 'answer' => isset($data['answer']) && is_string($data['answer']) ? $data['answer'] : '',
@@ -227,7 +251,7 @@ class ai_search extends \external_api {
                 'credits_used' => $searchcredits,
             ];
         }
-        
+
         return [
             'success' => false,
             'answer' => '',

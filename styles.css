@@ -21,7 +21,7 @@
     border-radius: 12px;
     padding: 24px;
     margin-bottom: 20px;
-    color: #ffffff;
+    color: #fff;
 }
 
 .local-moodlesupport .lms-header-top {
@@ -37,7 +37,7 @@
     margin: 0;
     font-size: 24px;
     font-weight: 700;
-    color: #ffffff;
+    color: #fff;
 }
 
 .local-moodlesupport .lms-header-badges {
@@ -77,7 +77,7 @@
     margin: 0;
     opacity: 0.9;
     font-size: 16px;
-    color: #ffffff;
+    color: #fff;
 }
 
 .local-moodlesupport .lms-credits-bar {
@@ -107,7 +107,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #ffffff;
+    color: #fff;
     font-weight: 700;
     font-size: 16px;
 }
@@ -135,7 +135,7 @@
     align-items: center;
     gap: 8px;
     background: #3b82f6;
-    color: #ffffff;
+    color: #fff;
     padding: 12px 20px;
     border-radius: 8px;
     text-decoration: none;
@@ -145,13 +145,13 @@
 
 .local-moodlesupport .lms-purchase-btn:hover {
     opacity: 0.9;
-    color: #ffffff;
+    color: #fff;
     text-decoration: none;
 }
 
 /* AI Search Section */
 .local-moodlesupport .lms-ai-search-section {
-    background: #ffffff;
+    background: #fff;
     border: 1px solid #e2e8f0;
     border-radius: 12px;
     padding: 20px;
@@ -194,7 +194,7 @@
     padding: 14px 24px;
     font-size: 16px;
     font-weight: 600;
-    color: #ffffff;
+    color: #fff;
     background: #3b82f6;
     border: none;
     border-radius: 8px;
@@ -243,8 +243,13 @@
 }
 
 @keyframes lms-pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.7; }
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
 }
 
 .local-moodlesupport .lms-mic-icon {
@@ -257,8 +262,13 @@
 }
 
 @keyframes lms-blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.3;
+    }
 }
 
 .local-moodlesupport .lms-ai-cost-info {
@@ -295,7 +305,7 @@
 
 /* AI Response Container - Mobile-First Design */
 .local-moodlesupport .lms-ai-response {
-    background: #ffffff;
+    background: #fff;
     border: 1px solid #e2e8f0;
     border-radius: 10px;
     padding: 20px;
@@ -379,7 +389,7 @@
 
 .local-moodlesupport .lms-step-badge {
     background: #3b82f6;
-    color: #ffffff;
+    color: #fff;
     padding: 4px 10px;
     border-radius: 6px;
     font-size: 12px;
@@ -420,7 +430,7 @@
     align-items: center;
     gap: 8px;
     background: #1e293b;
-    color: #ffffff;
+    color: #fff;
     padding: 10px 16px;
     border-radius: 8px;
     font-size: 14px;
@@ -431,7 +441,7 @@
 
 .local-moodlesupport .lms-step-btn:hover {
     background: #334155;
-    color: #ffffff;
+    color: #fff;
     text-decoration: none;
 }
 
@@ -453,13 +463,13 @@
     font-weight: 600;
     border-radius: 8px;
     background: #1e293b;
-    color: #ffffff;
+    color: #fff;
     text-decoration: none;
 }
 
 .local-moodlesupport .lms-primary-cta:hover {
     background: #334155;
-    color: #ffffff;
+    color: #fff;
     text-decoration: none;
 }
 
@@ -467,7 +477,7 @@
     padding: 12px 24px;
     font-size: 14px;
     font-weight: 500;
-    background: #ffffff;
+    background: #fff;
     color: #374151;
     border: 1px solid #d1d5db;
     display: inline-flex;
@@ -655,7 +665,7 @@
 }
 
 .local-moodlesupport .lms-card {
-    background: #ffffff;
+    background: #fff;
     border: 1px solid #e2e8f0;
     border-radius: 8px;
     overflow: hidden;
@@ -724,7 +734,7 @@
     width: 100%;
     border-collapse: collapse;
     margin-bottom: 20px;
-    background: #ffffff;
+    background: #fff;
     border: 1px solid #e2e8f0;
     border-radius: 8px;
     overflow: hidden;
@@ -799,7 +809,7 @@
     gap: 4px;
     padding: 6px 12px;
     background: #10b981;
-    color: #ffffff;
+    color: #fff;
     text-decoration: none;
     font-weight: 600;
     font-size: 14px;
@@ -809,7 +819,7 @@
 .local-moodlesupport .lms-download-link:hover {
     background: #059669;
     text-decoration: none;
-    color: #ffffff;
+    color: #fff;
 }
 
 .local-moodlesupport .lms-footer {
@@ -842,7 +852,7 @@
     display: flex;
     gap: 16px;
     padding: 20px;
-    background: #ffffff;
+    background: #fff;
     border: 1px solid #e2e8f0;
     border-radius: 12px;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -965,7 +975,7 @@
     gap: 6px;
     padding: 8px 16px;
     background: #3b82f6;
-    color: #ffffff;
+    color: #fff;
     border: none;
     border-radius: 6px;
     font-size: 14px;
@@ -977,7 +987,7 @@
 
 .local-moodlesupport .lms-plugin-card-btn:hover {
     background: #2563eb;
-    color: #ffffff;
+    color: #fff;
     text-decoration: none;
 }
 
@@ -986,37 +996,37 @@
     .local-moodlesupport {
         padding: 12px;
     }
-    
+
     .local-moodlesupport .lms-header {
         padding: 16px;
     }
-    
+
     .local-moodlesupport .lms-header h1 {
         font-size: 20px;
     }
-    
+
     .local-moodlesupport .lms-credits-bar {
         flex-direction: column;
         align-items: stretch;
         text-align: center;
     }
-    
+
     .local-moodlesupport .lms-credits-info {
         justify-content: center;
     }
-    
+
     .local-moodlesupport .lms-ai-search-box {
         flex-direction: column;
     }
-    
+
     .local-moodlesupport .lms-ai-search-btn {
         width: 100%;
     }
-    
+
     .local-moodlesupport .lms-mic-btn {
         width: 100%;
     }
-    
+
     .local-moodlesupport .lms-cards-grid {
         grid-template-columns: 1fr;
     }

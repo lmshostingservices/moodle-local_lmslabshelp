@@ -19,14 +19,24 @@
  *
  * @package    local_moodlesupport
  * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace local_moodlesupport\privacy;
 
 use core_privacy\local\metadata\null_provider;
 
+/**
+ * Provider.
+ *
+ * @package    local_moodlesupport
+ */
 class provider implements null_provider {
+    /**
+     * Get reason.
+     *
+     * @return string
+     */
     public static function get_reason(): string {
         return 'privacy:metadata';
     }

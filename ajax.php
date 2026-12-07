@@ -47,25 +47,25 @@ try {
             $result = \local_moodlesupport\external\ai_search::execute($query, $language);
             echo json_encode($result);
             break;
-            
+
         case 'credits':
             require_once($CFG->dirroot . '/local/moodlesupport/classes/external/get_credits.php');
             $result = \local_moodlesupport\external\get_credits::execute();
             echo json_encode($result);
             break;
-            
+
         case 'plugins':
             require_once($CFG->dirroot . '/local/moodlesupport/classes/external/get_plugin_info.php');
             $result = \local_moodlesupport\external\get_plugin_info::execute();
             echo json_encode($result);
             break;
-            
+
         default:
             http_response_code(400);
             echo json_encode(['success' => false, 'message' => 'Invalid action']);
     }
 } catch (\Throwable $e) {
-    // v1.66.6: Catch \Throwable (not just \Exception) to handle PHP 7+ \Error types
+    // V1.66.6: Catch \Throwable (not just \Exception) to handle PHP 7+ \Error types
     // (class-not-found, type errors, etc.) that would otherwise propagate to Moodle's
     // AJAX error handler and produce {"error":"..."} without a "message" field, causing
     // the JS to show the generic "Search failed" fallback instead of the real error.
