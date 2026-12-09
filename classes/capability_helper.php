@@ -15,19 +15,19 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * local_moodlesupport file.
+ * local_lmslabshelp file.
  *
- * @package    local_moodlesupport
+ * @package    local_lmslabshelp
  * @copyright  2026 LMS-Labs
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_moodlesupport;
+namespace local_lmslabshelp;
 
 /**
  * Capability helper.
  *
- * @package    local_moodlesupport
+ * @package    local_lmslabshelp
  */
 class capability_helper {
     /**

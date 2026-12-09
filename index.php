@@ -15,11 +15,11 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * AI Moodle Support - Main Page
+ * LMS Labs Help Assistant - Main Page
  * v1.64.0 - Full AI Search with site-specific step-by-step instructions
  *
- * @package    local_moodlesupport
- * @copyright  2024 AI Grader
+ * @package    local_lmslabshelp
+ * @copyright  2024 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -27,13 +27,13 @@ require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
 require_login();
-require_capability('local/moodlesupport:view', context_system::instance());
+require_capability('local/lmslabshelp:view', context_system::instance());
 
 $PAGE->set_context(context_system::instance());
-$PAGE->set_url(new moodle_url('/local/moodlesupport/index.php'));
+$PAGE->set_url(new moodle_url('/local/lmslabshelp/index.php'));
 $PAGE->set_pagelayout('standard');
-$PAGE->set_title(get_string('pluginname', 'local_moodlesupport'));
-$PAGE->set_heading(get_string('pluginname', 'local_moodlesupport'));
+$PAGE->set_title(get_string('pluginname', 'local_lmslabshelp'));
+$PAGE->set_heading(get_string('pluginname', 'local_lmslabshelp'));
 
 // V1.64.0: Explicitly include aiconfig lib.php if available.
 $aiconfiglib = $CFG->dirroot . '/local/aiconfig/lib.php';
@@ -53,10 +53,10 @@ if (function_exists('local_aiconfig_get_apikey')) {
 
 // Priority 2: Plugin settings as fallback.
 if (empty($siteid)) {
-    $siteid = trim(get_config('local_moodlesupport', 'siteid') ?? '');
+    $siteid = trim(get_config('local_lmslabshelp', 'siteid') ?? '');
 }
 if (empty($apikey)) {
-    $apikey = trim(get_config('local_moodlesupport', 'apikey') ?? '');
+    $apikey = trim(get_config('local_lmslabshelp', 'apikey') ?? '');
 }
 
 // Release session lock before API call to prevent blocking other requests.
@@ -100,7 +100,7 @@ if (!empty($siteid) && !empty($apikey)) {
 // Only show 'ready' plugins - hide testing plugins from the help interface.
 $plugins = [];
 $pluginlist = [
-    ['component' => 'local_moodlesupport', 'name' => 'AI Moodle Support', 'docpath' => '/docs/ai-support', 'downloadpath' =>
+    ['component' => 'local_lmslabshelp', 'name' => 'LMS Labs Help Assistant', 'docpath' => '/docs/ai-support', 'downloadpath' =>
         '/api/downloads/moodlesupport', 'status' => 'ready'],
     [
         'component' => 'quiz_aigrader',
@@ -291,8 +291,8 @@ $adminpaths = json_encode([
 ]);
 
 // Get user role and Moodle version for header badges.
-$userrole = \local_moodlesupport\capability_helper::get_user_role_type();
-$versioninfo = \local_moodlesupport\content_manager::get_moodle_version_info();
+$userrole = \local_lmslabshelp\capability_helper::get_user_role_type();
+$versioninfo = \local_lmslabshelp\content_manager::get_moodle_version_info();
 
 // Build Moodle docs URL based on version (e.g., 4.5 → docs.moodle.org/405/en/)
 // Extract only numeric major.minor from release string (handles "4.5 (Build: 20240708)" etc.)
@@ -314,7 +314,7 @@ $rolenames = [
 $roledisplay = $rolenames[$userrole] ?? ucfirst($userrole);
 
 // Build pix URL for version-specific Moodle logos.
-$pixurl = (new moodle_url('/local/moodlesupport/pix/'))->out(false);
+$pixurl = (new moodle_url('/local/lmslabshelp/pix/'))->out(false);
 
 // Prepare template data.
 $templatedata = [
@@ -326,7 +326,7 @@ $templatedata = [
     'pluginversion' => '1.60.0',
     'sitebase' => $CFG->wwwroot,
     'sesskey' => sesskey(),
-    'ajaxurl' => (new moodle_url('/local/moodlesupport/ajax.php'))->out(false),
+    'ajaxurl' => (new moodle_url('/local/lmslabshelp/ajax.php'))->out(false),
     'adminpaths' => $adminpaths,
     'hascredentials' => !empty($siteid) && !empty($apikey),
     'userrole' => $roledisplay,
@@ -341,5 +341,5 @@ $templatedata = [
 ];
 
 echo $OUTPUT->header();
-echo $OUTPUT->render_from_template('local_moodlesupport/main', $templatedata);
+echo $OUTPUT->render_from_template('local_lmslabshelp/main', $templatedata);
 echo $OUTPUT->footer();

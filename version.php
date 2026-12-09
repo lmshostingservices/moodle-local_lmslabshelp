@@ -15,18 +15,18 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Version information for AI Moodle Support.
+ * Version information for LMS Labs Help Assistant.
  *
- * @package    local_moodlesupport
- * @copyright  2025 Essay Grader AI
+ * @package    local_lmslabshelp
+ * @copyright  2025 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->component = 'local_moodlesupport';
-$plugin->version   = 2026120700;
+$plugin->component = 'local_lmslabshelp';
+$plugin->version   = 2026120900;
 $plugin->requires = 2022041900; // Moodle 4.0+.
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release   = '1.66.14'; // Declares Moodle 5.3 support.
+$plugin->release   = '2.0.0'; // Renamed from local_moodlesupport.
 $plugin->supported = [400, 503]; // Moodle 4.0 to 5.3.

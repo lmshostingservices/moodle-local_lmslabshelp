@@ -15,20 +15,20 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * local_moodlesupport file.
+ * local_lmslabshelp file.
  *
- * @package    local_moodlesupport
+ * @package    local_lmslabshelp
  * @copyright  2026 LMS-Labs
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-// AI Moodle Support - Settings
+// LMS Labs Help Assistant - Settings
 // Site ID and API Key managed via AI Grader Central Config (local_aiconfig).
 
 defined('MOODLE_INTERNAL') || die();
 
 if ($hassiteconfig) {
-    $settings = new admin_settingpage('local_moodlesupport', get_string('pluginname', 'local_moodlesupport'));
+    $settings = new admin_settingpage('local_lmslabshelp', get_string('pluginname', 'local_lmslabshelp'));
     $ADMIN->add('localplugins', $settings);
 
     if ($ADMIN->fulltree) {
@@ -38,7 +38,7 @@ if ($hassiteconfig) {
 
         if ($centralconfiginstalled) {
             $settings->add(new admin_setting_heading(
-                'local_moodlesupport/centralconfig_notice',
+                'local_lmslabshelp/centralconfig_notice',
                 '',
                 '<div style="padding: 12px; background: #ecfdf5; border: 1px solid #10b981; border-radius: 8px;' .
                     ' margin-bottom: 16px;">' .
@@ -49,7 +49,7 @@ if ($hassiteconfig) {
             ));
         } else {
             $settings->add(new admin_setting_heading(
-                'local_moodlesupport/centralconfig_notice',
+                'local_lmslabshelp/centralconfig_notice',
                 '',
                 '<div style="padding: 12px; background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px;' .
                     ' margin-bottom: 16px;">' .
@@ -60,18 +60,18 @@ if ($hassiteconfig) {
         }
 
         $settings->add(new admin_setting_configtext(
-            'local_moodlesupport/siteid',
-            get_string('siteid', 'local_moodlesupport'),
-            get_string('siteid_desc', 'local_moodlesupport') . ($centralconfiginstalled ?
+            'local_lmslabshelp/siteid',
+            get_string('siteid', 'local_lmslabshelp'),
+            get_string('siteid_desc', 'local_lmslabshelp') . ($centralconfiginstalled ?
                 ' (Fallback - Central Config takes priority)' : ''),
             '',
             PARAM_TEXT
         ));
 
         $settings->add(new admin_setting_configtext(
-            'local_moodlesupport/apikey',
-            get_string('apikey', 'local_moodlesupport'),
-            get_string('apikey_desc', 'local_moodlesupport') . ($centralconfiginstalled ?
+            'local_lmslabshelp/apikey',
+            get_string('apikey', 'local_lmslabshelp'),
+            get_string('apikey_desc', 'local_lmslabshelp') . ($centralconfiginstalled ?
                 ' (Fallback - Central Config takes priority)' : ''),
             '',
             PARAM_TEXT

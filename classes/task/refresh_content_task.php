@@ -15,40 +15,40 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * local_moodlesupport file.
+ * local_lmslabshelp file.
  *
- * @package    local_moodlesupport
+ * @package    local_lmslabshelp
  * @copyright  2026 LMS-Labs
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_moodlesupport\task;
+namespace local_lmslabshelp\task;
 
 /**
  * Refresh content task.
  *
- * @package    local_moodlesupport
+ * @package    local_lmslabshelp
  */
 class refresh_content_task extends \core\task\scheduled_task {
     /**
      * Get name.
      */
     public function get_name() {
-        return get_string('task_refresh_content', 'local_moodlesupport');
+        return get_string('task_refresh_content', 'local_lmslabshelp');
     }
 
     /**
      * Execute.
      */
     public function execute() {
-        $frequency = get_config('local_moodlesupport', 'refresh_frequency');
+        $frequency = get_config('local_lmslabshelp', 'refresh_frequency');
 
         if ($frequency === 'manual') {
-            mtrace('Moodle Support: Content refresh set to manual, skipping.');
+            mtrace('LMS Labs Help Assistant: Content refresh set to manual, skipping.');
             return;
         }
 
-        $lastgenerated = \local_moodlesupport\content_manager::get_last_generated();
+        $lastgenerated = \local_lmslabshelp\content_manager::get_last_generated();
 
         if ($lastgenerated) {
             $dayselapsed = (time() - $lastgenerated) / DAYSECS;
@@ -67,24 +67,24 @@ class refresh_content_task extends \core\task\scheduled_task {
             }
 
             if (!$shouldrefresh) {
-                mtrace('Moodle Support: Content is still fresh, skipping refresh.');
+                mtrace('LMS Labs Help Assistant: Content is still fresh, skipping refresh.');
                 return;
             }
         }
 
-        mtrace('Moodle Support: Refreshing content from AI...');
+        mtrace('LMS Labs Help Assistant: Refreshing content from AI...');
 
-        $success = \local_moodlesupport\content_manager::regenerate_from_ai();
+        $success = \local_lmslabshelp\content_manager::regenerate_from_ai();
 
         if ($success) {
-            mtrace('Moodle Support: Content refreshed successfully.');
+            mtrace('LMS Labs Help Assistant: Content refreshed successfully.');
         } else {
-            mtrace('Moodle Support: Failed to refresh content. API may be unavailable.');
+            mtrace('LMS Labs Help Assistant: Failed to refresh content. API may be unavailable.');
 
-            if (get_config('local_moodlesupport', 'use_fallback')) {
-                if (!\local_moodlesupport\content_manager::get_last_generated()) {
-                    mtrace('Moodle Support: Seeding fallback content.');
-                    \local_moodlesupport\content_manager::seed_fallback_content();
+            if (get_config('local_lmslabshelp', 'use_fallback')) {
+                if (!\local_lmslabshelp\content_manager::get_last_generated()) {
+                    mtrace('LMS Labs Help Assistant: Seeding fallback content.');
+                    \local_lmslabshelp\content_manager::seed_fallback_content();
                 }
             }
         }
