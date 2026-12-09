@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * local_moodlesupport file.
+ * local_lmslabshelp file.
  *
- * @package    local_moodlesupport
+ * @package    local_lmslabshelp
  * @copyright  2026 LMS-Labs
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,7 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $tasks = [
     [
-        'classname' => 'local_moodlesupport\task\refresh_content_task',
+        'classname' => 'local_lmslabshelp\task\refresh_content_task',
         'blocking' => 0,
         'minute' => '0',
         'hour' => '3',

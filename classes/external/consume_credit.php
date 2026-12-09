@@ -17,12 +17,12 @@
 /**
  * External function to consume credits.
  *
- * @package    local_moodlesupport
- * @copyright  2025 Essay Grader AI
+ * @package    local_lmslabshelp
+ * @copyright  2025 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_moodlesupport\external;
+namespace local_lmslabshelp\external;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -66,7 +66,7 @@ class consume_credit extends external_api {
 
         $context = \context_system::instance();
         self::validate_context($context);
-        require_capability('local/moodlesupport:view', $context);
+        require_capability('local/lmslabshelp:view', $context);
 
         // SESSION LOCK: Release before external credit-consumption API call.
         \core\session\manager::write_close();
@@ -89,16 +89,16 @@ class consume_credit extends external_api {
 
         // Priority 2: Plugin settings as fallback.
         if (empty($siteid)) {
-            $siteid = trim(get_config('local_moodlesupport', 'siteid') ?? '');
+            $siteid = trim(get_config('local_lmslabshelp', 'siteid') ?? '');
         }
         if (empty($apikey)) {
-            $apikey = trim(get_config('local_moodlesupport', 'apikey') ?? '');
+            $apikey = trim(get_config('local_lmslabshelp', 'apikey') ?? '');
         }
 
         if (empty($siteid) || empty($apikey)) {
             return [
                 'success' => false,
-                'message' => get_string('not_configured', 'local_moodlesupport'),
+                'message' => get_string('not_configured', 'local_lmslabshelp'),
                 'credits_remaining' => 0,
             ];
         }
@@ -138,7 +138,7 @@ class consume_credit extends external_api {
                 $log->moodlepath = $params['moodlepath'];
                 $log->credits = 1;
                 $log->timecreated = time();
-                $DB->insert_record('local_moodlesupport_credits', $log);
+                $DB->insert_record('local_lmslabshelp_credits', $log);
 
                 return [
                     'success' => true,

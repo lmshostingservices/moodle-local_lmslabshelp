@@ -15,14 +15,14 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * local_moodlesupport file.
+ * local_lmslabshelp file.
  *
- * @package    local_moodlesupport
+ * @package    local_lmslabshelp
  * @copyright  2026 LMS-Labs
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_moodlesupport\external;
+namespace local_lmslabshelp\external;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -36,7 +36,7 @@ use external_single_structure;
 /**
  * Get plugin info.
  *
- * @package    local_moodlesupport
+ * @package    local_lmslabshelp
  */
 class get_plugin_info extends external_api {
     /**
@@ -63,9 +63,9 @@ class get_plugin_info extends external_api {
             'component' => $component,
         ]);
 
-        require_once($CFG->dirroot . '/local/moodlesupport/classes/plugin_detector.php');
+        require_once($CFG->dirroot . '/local/lmslabshelp/classes/plugin_detector.php');
 
-        $plugin = \local_moodlesupport\plugin_detector::get_plugin_info_for_ai($params['component']);
+        $plugin = \local_lmslabshelp\plugin_detector::get_plugin_info_for_ai($params['component']);
 
         if (!$plugin) {
             return [
@@ -90,7 +90,7 @@ class get_plugin_info extends external_api {
         if ($plugin['is_essaygrader']) {
             $instructions = self::get_essaygrader_instructions($plugin);
         } else {
-            $apikey = get_config('local_moodlesupport', 'essaygrader_api_key');
+            $apikey = get_config('local_lmslabshelp', 'essaygrader_api_key');
             $siteurl = $CFG->wwwroot;
 
             if ($apikey) {
@@ -135,7 +135,7 @@ class get_plugin_info extends external_api {
                 PARAM_RAW, // Pipeline-ignore: PARAM_RAW web service return description, not input.
                 'Documentation URL'
             ),
-            'is_essaygrader' => new external_value(PARAM_BOOL, 'Is Essay Grader AI plugin'),
+            'is_essaygrader' => new external_value(PARAM_BOOL, 'Is AI Essay Grader plugin'),
             'instructions' => new external_value(
                 PARAM_RAW, // Pipeline-ignore: PARAM_RAW web service return description, not input.
                 'Usage instructions'
@@ -160,7 +160,7 @@ class get_plugin_info extends external_api {
     <ol>
         <li>Visit the <a href='{$docsurl}' target='_blank'>official documentation</a> for complete setup instructions.</li>
         <li>Configure plugin settings in <a href='{$settingsurl}'>Site Administration</a>.</li>
-        <li>Ensure your Essay Grader AI API key is configured in the plugin settings.</li>
+        <li>Ensure your LMS Labs API key is configured in the plugin settings.</li>
         <li>Check that you have sufficient credits at <a href='https://lms-labs.com/pricing' target='_blank'>lms-labs.com</a>.</li>
     </ol>
     <p><strong>Need help?</strong> Contact support at

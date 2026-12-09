@@ -15,17 +15,17 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Language strings for AI Moodle Support.
+ * Language strings for LMS Labs Help Assistant.
  *
- * @package    local_moodlesupport
- * @copyright  2025 Essay Grader AI
+ * @package    local_lmslabshelp
+ * @copyright  2025 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
 $string['ai_powered'] = 'AI Powered';
-$string['apiheading'] = 'Essay Grader AI Connection';
+$string['apiheading'] = 'LMS Labs Connection';
 $string['apiheading_desc'] = 'Connect to lms-labs.com to enable AI-powered Moodle support. Purchase credits at <a href="https://lms-labs.com/pricing" target="_blank">lms-labs.com</a>.';
 $string['apikey'] = 'API Key';
 $string['apikey_desc'] = 'Your API key from lms-labs.com. Your key is emailed to you after purchasing credits.';
@@ -47,7 +47,7 @@ $string['daily'] = 'Daily';
 $string['dashboard_block'] = 'Dashboard Block';
 $string['dashboard_block_desc'] = 'See ungraded essays at a glance on your dashboard.';
 $string['docs_version'] = 'Docs version';
-$string['essaygrader_plugins'] = 'Essay Grader AI Plugins';
+$string['essaygrader_plugins'] = 'LMS Labs Plugins';
 $string['filtered_by_permissions'] = 'Only showing tasks you have permission to do';
 $string['get_ai_help'] = 'Get AI Help';
 $string['gotofeature'] = 'Open this feature';
@@ -58,6 +58,9 @@ $string['grader_settings_desc'] = 'Configure Site ID, API key, and grading prefe
 $string['jumpto'] = 'Jump to section';
 $string['lastgenerated'] = 'Content last updated: {$a}';
 $string['learnmore'] = 'Learn more in Moodle Docs';
+$string['lmslabshelp:manage'] = 'Manage LMS Labs Help Assistant';
+$string['lmslabshelp:regenerate'] = 'Regenerate support content';
+$string['lmslabshelp:view'] = 'View LMS Labs Help Assistant';
 $string['loading_plugin_info'] = 'Loading plugin information...';
 $string['manual'] = 'Manual only';
 $string['monthly'] = 'Monthly';
@@ -65,9 +68,6 @@ $string['moodle45_badge'] = 'Moodle 4.5';
 $string['moodle5_badge'] = 'Moodle 5';
 $string['moodle_version'] = 'Your Moodle Version';
 $string['moodle_version_detected'] = 'Detected: {$a}';
-$string['moodlesupport:manage'] = 'Manage AI Moodle Support';
-$string['moodlesupport:regenerate'] = 'Regenerate support content';
-$string['moodlesupport:view'] = 'View AI Moodle Support';
 $string['never_generated'] = 'Content has not been generated yet.';
 $string['new_features'] = 'New Features';
 $string['no_credits'] = 'Insufficient credits. Please purchase more credits at lms-labs.com.';
@@ -76,13 +76,23 @@ $string['not_configured'] = 'Plugin not configured. Please enter your Site ID an
 $string['official_docs'] = 'Official Moodle Docs';
 $string['open_settings'] = 'Open Settings';
 $string['pagesubtitle'] = 'AI-powered help for students, teachers, and administrators';
-$string['pagetitle'] = 'AI Moodle Support';
+$string['pagetitle'] = 'LMS Labs Help Assistant';
 $string['plugin_type'] = 'Type';
 $string['plugin_version'] = 'Version';
-$string['pluginname'] = 'AI Moodle Support';
+$string['pluginname'] = 'LMS Labs Help Assistant';
 $string['plugins_section_desc'] = 'Non-core plugins installed on your Moodle site';
 $string['plugins_section_title'] = 'Installed Plugins';
-$string['privacy:metadata'] = 'The Moodle Support plugin does not store any personal data.';
+$string['privacy:metadata:credits'] = 'A log of the credits each user spent on AI help.';
+$string['privacy:metadata:credits:credits'] = 'How many credits were used.';
+$string['privacy:metadata:credits:moodlepath'] = 'The page the help was for.';
+$string['privacy:metadata:credits:taskkey'] = 'The help topic.';
+$string['privacy:metadata:credits:timecreated'] = 'When the credits were used.';
+$string['privacy:metadata:credits:userid'] = 'The user who asked for help.';
+$string['privacy:metadata:lmslabs'] = 'Questions are answered by the LMS Labs AI service (lms-labs.com), which also keeps the credit balance.';
+$string['privacy:metadata:lmslabs:query'] = 'The question the user typed or spoke.';
+$string['privacy:metadata:lmslabs:role'] = 'The user\'s role, so the answer fits what they can do.';
+$string['privacy:metadata:lmslabs:userid'] = 'The user\'s ID on this site, to record who used the credits.';
+$string['privacy:metadata:lmslabs:username'] = 'The user\'s username, to record who used the credits.';
 $string['purchase_credits'] = 'Purchase Credits';
 $string['quick_access'] = 'Quick Access';
 $string['quicklinks'] = 'Quick Links';

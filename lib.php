@@ -15,16 +15,16 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Library functions for AI Moodle Support.
+ * Library functions for LMS Labs Help Assistant.
  *
  * v1.16.0: STRIPPED - All navigation hooks removed to fix admin nav hiding bug.
  * Navigation hooks (extend_navigation, render_navbar_output, extend_navigation_frontpage)
  * were causing Moodle's primary/secondary navigation to break on all pages.
  *
- * @package    local_moodlesupport
- * @copyright  2025 Essay Grader AI
+ * @package    local_lmslabshelp
+ * @copyright  2025 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 // NO NAVIGATION HOOKS - They break Moodle admin nav.
-// Plugin is accessible via Site Admin > Plugins > Local plugins > AI Moodle Support.
+// Plugin is accessible via Site Admin > Plugins > Local plugins > LMS Labs Help Assistant.

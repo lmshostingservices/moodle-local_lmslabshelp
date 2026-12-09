@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<XMLDB PATH="local/moodlesupport/db" VERSION="20251209" COMMENT="Moodle Support plugin tables">
+<XMLDB PATH="local/lmslabshelp/db" VERSION="20251209" COMMENT="Moodle Support plugin tables">
   <TABLES>
-    <TABLE NAME="local_moodlesupport_sections" COMMENT="Support content sections">
+    <TABLE NAME="local_lmslabshelp_sections" COMMENT="Support content sections">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="sectionkey" TYPE="char" LENGTH="50" NOTNULL="true" COMMENT="Unique section identifier"/>
@@ -21,7 +21,7 @@
       </INDEXES>
     </TABLE>
 
-    <TABLE NAME="local_moodlesupport_tasks" COMMENT="Individual support tasks/links">
+    <TABLE NAME="local_lmslabshelp_tasks" COMMENT="Individual support tasks/links">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="sectionid" TYPE="int" LENGTH="10" NOTNULL="true" COMMENT="FK to sections table"/>
@@ -37,7 +37,7 @@
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
-        <KEY NAME="sectionid" TYPE="foreign" FIELDS="sectionid" REFTABLE="local_moodlesupport_sections" REFFIELDS="id"/>
+        <KEY NAME="sectionid" TYPE="foreign" FIELDS="sectionid" REFTABLE="local_lmslabshelp_sections" REFFIELDS="id"/>
       </KEYS>
       <INDEXES>
         <INDEX NAME="taskkey_unique" UNIQUE="true" FIELDS="taskkey"/>
@@ -45,7 +45,7 @@
       </INDEXES>
     </TABLE>
 
-    <TABLE NAME="local_moodlesupport_meta" COMMENT="Plugin metadata and generation status">
+    <TABLE NAME="local_lmslabshelp_meta" COMMENT="Plugin metadata and generation status">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="metakey" TYPE="char" LENGTH="50" NOTNULL="true"/>
@@ -60,7 +60,7 @@
       </INDEXES>
     </TABLE>
 
-    <TABLE NAME="local_moodlesupport_credits" COMMENT="Credit consumption log">
+    <TABLE NAME="local_lmslabshelp_credits" COMMENT="Credit consumption log">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true"/>

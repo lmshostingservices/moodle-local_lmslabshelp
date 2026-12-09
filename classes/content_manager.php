@@ -15,19 +15,19 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * local_moodlesupport file.
+ * local_lmslabshelp file.
  *
- * @package    local_moodlesupport
+ * @package    local_lmslabshelp
  * @copyright  2026 LMS-Labs
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_moodlesupport;
+namespace local_lmslabshelp;
 
 /**
  * Content manager.
  *
- * @package    local_moodlesupport
+ * @package    local_lmslabshelp
  */
 class content_manager {
     /**
@@ -92,18 +92,18 @@ class content_manager {
     public static function get_all_content(): array {
         global $DB;
 
-        $sections = $DB->get_records('local_moodlesupport_sections', null, 'weight ASC');
+        $sections = $DB->get_records('local_lmslabshelp_sections', null, 'weight ASC');
 
         // Auto-seed fallback content on first access if database is empty
         // This ensures standard Moodle help topics are always available.
         if (empty($sections)) {
             self::seed_fallback_content();
-            $sections = $DB->get_records('local_moodlesupport_sections', null, 'weight ASC');
+            $sections = $DB->get_records('local_lmslabshelp_sections', null, 'weight ASC');
         }
 
         $result = [];
         foreach ($sections as $section) {
-            $tasks = $DB->get_records('local_moodlesupport_tasks', ['sectionid' => $section->id], 'weight ASC');
+            $tasks = $DB->get_records('local_lmslabshelp_tasks', ['sectionid' => $section->id], 'weight ASC');
             $section->tasks = array_values($tasks);
             $result[] = $section;
         }
@@ -140,7 +140,7 @@ class content_manager {
      */
     public static function get_last_generated(): ?int {
         global $DB;
-        $meta = $DB->get_record('local_moodlesupport_meta', ['metakey' => 'last_generated']);
+        $meta = $DB->get_record('local_lmslabshelp_meta', ['metakey' => 'last_generated']);
         return $meta ? (int)$meta->metavalue : null;
     }
 
@@ -151,7 +151,7 @@ class content_manager {
      */
     public static function is_using_fallback(): bool {
         global $DB;
-        $meta = $DB->get_record('local_moodlesupport_meta', ['metakey' => 'content_source']);
+        $meta = $DB->get_record('local_lmslabshelp_meta', ['metakey' => 'content_source']);
         return $meta && $meta->metavalue === 'fallback';
     }
 
@@ -162,7 +162,7 @@ class content_manager {
      */
     public static function get_stored_version(): ?string {
         global $DB;
-        $meta = $DB->get_record('local_moodlesupport_meta', ['metakey' => 'moodle_version']);
+        $meta = $DB->get_record('local_lmslabshelp_meta', ['metakey' => 'moodle_version']);
         return $meta ? $meta->metavalue : null;
     }
 
@@ -198,8 +198,8 @@ class content_manager {
      */
     public static function clear_content(): void {
         global $DB;
-        $DB->delete_records('local_moodlesupport_tasks');
-        $DB->delete_records('local_moodlesupport_sections');
+        $DB->delete_records('local_lmslabshelp_tasks');
+        $DB->delete_records('local_lmslabshelp_sections');
     }
 
     /**
@@ -224,7 +224,7 @@ class content_manager {
             $sectionrecord->timecreated = $now;
             $sectionrecord->timemodified = $now;
 
-            $sectionid = $DB->insert_record('local_moodlesupport_sections', $sectionrecord);
+            $sectionid = $DB->insert_record('local_lmslabshelp_sections', $sectionrecord);
 
             if (!empty($section['tasks'])) {
                 $taskweight = 0;
@@ -241,7 +241,7 @@ class content_manager {
                     $taskrecord->timecreated = $now;
                     $taskrecord->timemodified = $now;
 
-                    $DB->insert_record('local_moodlesupport_tasks', $taskrecord);
+                    $DB->insert_record('local_lmslabshelp_tasks', $taskrecord);
                 }
             }
         }
@@ -259,17 +259,17 @@ class content_manager {
     private static function set_meta(string $key, string $value): void {
         global $DB;
 
-        $existing = $DB->get_record('local_moodlesupport_meta', ['metakey' => $key]);
+        $existing = $DB->get_record('local_lmslabshelp_meta', ['metakey' => $key]);
         if ($existing) {
             $existing->metavalue = $value;
             $existing->timemodified = time();
-            $DB->update_record('local_moodlesupport_meta', $existing);
+            $DB->update_record('local_lmslabshelp_meta', $existing);
         } else {
             $record = new \stdClass();
             $record->metakey = $key;
             $record->metavalue = $value;
             $record->timemodified = time();
-            $DB->insert_record('local_moodlesupport_meta', $record);
+            $DB->insert_record('local_lmslabshelp_meta', $record);
         }
     }
 

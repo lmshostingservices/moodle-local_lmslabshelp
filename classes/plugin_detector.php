@@ -15,19 +15,19 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * local_moodlesupport file.
+ * local_lmslabshelp file.
  *
- * @package    local_moodlesupport
+ * @package    local_lmslabshelp
  * @copyright  2026 LMS-Labs
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_moodlesupport;
+namespace local_lmslabshelp;
 
 /**
  * Plugin detector.
  *
- * @package    local_moodlesupport
+ * @package    local_lmslabshelp
  */
 class plugin_detector {
     /** @var array Essay grader plugins shown in the help interface. */
@@ -133,22 +133,22 @@ class plugin_detector {
             'color' => 'cyan',
             'status' => 'ready',
         ],
-        'local_moodlesupport' => [
-            'name' => 'AI Moodle Support',
+        'local_lmslabshelp' => [
+            'name' => 'LMS Labs Help Assistant',
             'type' => 'Local Plugin',
             'docs_url' => 'https://lms-labs.com/docs/ai-support',
-            'settings_path' => '/local/moodlesupport/',
+            'settings_path' => '/local/lmslabshelp/',
             'description' => 'AI-powered help system with permission-based filtering and plugin detection.',
             'icon' => 'fa-question-circle',
             'color' => 'sky',
             'status' => 'ready',
         ],
         'block_moodlesupport' => [
-            'name' => 'AI Moodle Support Block',
+            'name' => 'AI Support Block',
             'type' => 'Block Plugin',
             'docs_url' => 'https://lms-labs.com/docs/ai-support',
             'settings_path' => '/blocks/moodlesupport/',
-            'description' => 'Compact dashboard block for quick access to AI Moodle Support.',
+            'description' => 'Compact dashboard block for quick access to LMS Labs Help Assistant.',
             'icon' => 'fa-th-large',
             'color' => 'sky',
             'status' => 'ready',

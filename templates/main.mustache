@@ -1,7 +1,7 @@
 {{!
-    @template local_moodlesupport/main
+    @template local_lmslabshelp/main
 
-    AI Moodle Support main page.
+    LMS Labs Help Assistant main page.
 
     Context variables required for this template:
     * sitebase, sesskey, ajaxurl, adminpaths, pixurl, docsbaseurl - Page data for the JavaScript.
@@ -14,7 +14,7 @@
     {
         "sitebase": "https://example.com",
         "sesskey": "abc123",
-        "ajaxurl": "https://example.com/local/moodlesupport/ajax.php",
+        "ajaxurl": "https://example.com/local/lmslabshelp/ajax.php",
         "adminpaths": "[]",
         "pixurl": "https://example.com/pix",
         "docsbaseurl": "https://lms-labs.com/docs",
@@ -31,7 +31,7 @@
         "hascredentials": true
     }
 }}
-<div class="local-moodlesupport" 
+<div class="local-lmslabshelp" 
      data-sitebase="{{sitebase}}" 
      data-sesskey="{{sesskey}}" 
      data-ajaxurl="{{ajaxurl}}"
@@ -45,7 +45,7 @@
     {{! Header with Role and Version Badges }}
     <div class="lms-header">
         <div class="lms-header-top">
-            <h1>{{#str}}pluginname, local_moodlesupport{{/str}}</h1>
+            <h1>{{#str}}pluginname, local_lmslabshelp{{/str}}</h1>
             <div class="lms-header-badges">
                 <span class="lms-badge lms-badge-role {{#isadmin}}lms-badge-admin{{/isadmin}}{{#isteacher}}lms-badge-teacher{{/isteacher}}{{#isstudent}}lms-badge-student{{/isstudent}}">
                     {{#isadmin}}&#128081;{{/isadmin}}{{#isteacher}}&#128218;{{/isteacher}}{{#isstudent}}&#127891;{{/isstudent}}{{^isadmin}}{{^isteacher}}{{^isstudent}}&#128100;{{/isstudent}}{{/isteacher}}{{/isadmin}}
@@ -168,7 +168,7 @@
         {{^hascredentials}}
         <div class="lms-warning-box">
             <span class="lms-warning-icon">&#9888;</span>
-            <span>Site ID and API Key not configured. Go to Site Admin &rarr; Plugins &rarr; Local plugins &rarr; AI Moodle Support to set your credentials.</span>
+            <span>Site ID and API Key not configured. Go to Site Admin &rarr; Plugins &rarr; Local plugins &rarr; LMS Labs Help Assistant to set your credentials.</span>
         </div>
         {{/hascredentials}}
         
@@ -221,13 +221,13 @@
                 <span class="lms-card-toggle">&#9660;</span>
             </div>
             <div class="lms-card-content">
-                <p>Your API key connects your Moodle site to Essay Grader AI services.</p>
+                <p>Your API key connects your Moodle site to LMS Labs services.</p>
                 <p><strong>To get your API key:</strong></p>
                 <ol>
                     <li>Visit <a href="https://lms-labs.com/pricing" target="_blank">lms-labs.com/pricing</a></li>
                     <li>Purchase a credit bundle</li>
                     <li>Your API key will be emailed to you after payment</li>
-                    <li>Paste it in Site admin &rarr; Plugins &rarr; Local plugins &rarr; AI Moodle Support</li>
+                    <li>Paste it in Site admin &rarr; Plugins &rarr; Local plugins &rarr; LMS Labs Help Assistant</li>
                 </ol>
             </div>
         </div>
@@ -241,7 +241,7 @@
                 <span class="lms-card-toggle">&#9660;</span>
             </div>
             <div class="lms-card-content">
-                <p>Essay Grader AI uses a credit-based system for AI operations:</p>
+                <p>LMS Labs uses a credit-based system for AI operations:</p>
                 <ul>
                     <li><strong>Grading:</strong> 1 credit per essay graded</li>
                     <li><strong>Content Creation:</strong> Credits vary by content type</li>
@@ -744,7 +744,7 @@
 
     {{! Footer }}
     <div class="lms-footer">
-        <p>AI Moodle Support v{{pluginversion}} | <a href="https://lms-labs.com" target="_blank">lms-labs.com</a> | <a href="https://lms-labs.com/docs" target="_blank">Full Documentation</a></p>
+        <p>LMS Labs Help Assistant v{{pluginversion}} | <a href="https://lms-labs.com" target="_blank">lms-labs.com</a> | <a href="https://lms-labs.com/docs" target="_blank">Full Documentation</a></p>
     </div>
 </div>
 
@@ -753,11 +753,11 @@
 (function() {
     'use strict';
     
-    console.log('[AI Moodle Support] Initializing...');
+    console.log('[LMS Labs Help Assistant] Initializing...');
     
-    var container = document.querySelector('.local-moodlesupport');
+    var container = document.querySelector('.local-lmslabshelp');
     if (!container) {
-        console.error('[AI Moodle Support] Container not found!');
+        console.error('[LMS Labs Help Assistant] Container not found!');
         return;
     }
     
@@ -769,11 +769,11 @@
     try {
         adminPaths = JSON.parse(container.getAttribute('data-adminpaths') || '{}');
     } catch(e) {
-        console.error('[AI Moodle Support] Failed to parse admin paths:', e);
+        console.error('[LMS Labs Help Assistant] Failed to parse admin paths:', e);
     }
     var currentCredits = parseInt(container.getAttribute('data-credits') || '0', 10);
     
-    console.log('[AI Moodle Support] Config:', {
+    console.log('[LMS Labs Help Assistant] Config:', {
         siteBase: siteBase,
         ajaxUrl: ajaxUrl,
         currentCredits: currentCredits,
@@ -1358,8 +1358,8 @@
     }
     
     function performAISearch() {
-        console.log('[AI Moodle Support] Starting AI search...');
-        console.log('[AI Moodle Support] Current credits:', currentCredits);
+        console.log('[LMS Labs Help Assistant] Starting AI search...');
+        console.log('[LMS Labs Help Assistant] Current credits:', currentCredits);
         
         var input = document.getElementById('lms-ai-search-input');
         var btn = document.getElementById('lms-ai-search-btn');
@@ -1417,7 +1417,7 @@
         var query = systemPrompt;
         
         if (currentCredits < 1) {
-            console.warn('[AI Moodle Support] Insufficient credits:', currentCredits);
+            console.warn('[LMS Labs Help Assistant] Insufficient credits:', currentCredits);
             showError('Insufficient credits. Please purchase more credits to use AI Search.');
             return;
         }
@@ -1434,7 +1434,7 @@
                   '&action=search&query=' + encodeURIComponent(query) +
                   '&language=' + encodeURIComponent(selectedLanguage);
         
-        console.log('[AI Moodle Support] Fetching:', url);
+        console.log('[LMS Labs Help Assistant] Fetching:', url);
         
         fetch(url, {
             method: 'GET',
@@ -1444,7 +1444,7 @@
             return response.json();
         })
         .then(function(data) {
-            console.log('[AI Moodle Support] Response:', data);
+            console.log('[LMS Labs Help Assistant] Response:', data);
             
             btn.disabled = false;
             input.disabled = false;
@@ -1452,7 +1452,7 @@
             btnLoading.style.display = 'none';
             
             if (data.success) {
-                console.log('[AI Moodle Support] Search successful, credits remaining:', data.credits_remaining);
+                console.log('[LMS Labs Help Assistant] Search successful, credits remaining:', data.credits_remaining);
                 var parsed = parseAIResponse(data.answer);
                 
                 explanationDiv.innerHTML = '';
@@ -1464,12 +1464,12 @@
                     updateCreditsDisplay(data.credits_remaining);
                 }
             } else {
-                console.error('[AI Moodle Support] Search failed:', data.message);
+                console.error('[LMS Labs Help Assistant] Search failed:', data.message);
                 showError(data.message || data.error || 'Search failed');
             }
         })
         .catch(function(err) {
-            console.error('[AI Moodle Support] Network error:', err);
+            console.error('[LMS Labs Help Assistant] Network error:', err);
             btn.disabled = false;
             input.disabled = false;
             btnText.style.display = 'inline';
@@ -1492,7 +1492,7 @@
     function setupVoiceRecognition() {
         var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SpeechRecognition) {
-            console.log('[AI Moodle Support] Speech recognition not supported');
+            console.log('[LMS Labs Help Assistant] Speech recognition not supported');
             var micBtn = document.getElementById('lms-mic-btn');
             if (micBtn) {
                 micBtn.style.display = 'none';
@@ -1506,7 +1506,7 @@
         recognition.lang = 'en-AU';
         
         recognition.onstart = function() {
-            console.log('[AI Moodle Support] Voice recognition started');
+            console.log('[LMS Labs Help Assistant] Voice recognition started');
             isListening = true;
             var micBtn = document.getElementById('lms-mic-btn');
             var micIcon = micBtn.querySelector('.lms-mic-icon');
@@ -1528,7 +1528,7 @@
         };
         
         recognition.onend = function() {
-            console.log('[AI Moodle Support] Voice recognition ended');
+            console.log('[LMS Labs Help Assistant] Voice recognition ended');
             isListening = false;
             var micBtn = document.getElementById('lms-mic-btn');
             var micIcon = micBtn.querySelector('.lms-mic-icon');
@@ -1539,7 +1539,7 @@
         };
         
         recognition.onerror = function(event) {
-            console.error('[AI Moodle Support] Voice recognition error:', event.error);
+            console.error('[LMS Labs Help Assistant] Voice recognition error:', event.error);
             isListening = false;
             var micBtn = document.getElementById('lms-mic-btn');
             var micIcon = micBtn.querySelector('.lms-mic-icon');
@@ -1594,7 +1594,7 @@
         if (filterInput) {
             filterInput.addEventListener('input', function() {
                 var query = this.value.toLowerCase().trim();
-                var cards = document.querySelectorAll('.local-moodlesupport .lms-card');
+                var cards = document.querySelectorAll('.local-lmslabshelp .lms-card');
                 cards.forEach(function(card) {
                     var title = card.querySelector('.lms-card-title');
                     var content = card.querySelector('.lms-card-content');

@@ -1,3 +1,10 @@
+## [v2.0.0] - 2026-12-09
+
+### Changed
+- New name: AI Moodle Support (local_moodlesupport) is now LMS Labs Help Assistant (local_lmslabshelp), so it can be listed on the Moodle Marketplace, which does not allow the Moodle trademark in a plugin's name. It installs as a new plugin in local/lmslabshelp.
+- Moving from the old plugin: install this one on a site that has local_moodlesupport and it copies the settings, the generated help content, the credit log and any permission overrides. Check the help page works, then uninstall AI Moodle Support from Site administration > Plugins > Plugins overview. The Site ID, API key and credits are unchanged.
+- The privacy provider now describes the credit log and what is sent to LMS Labs, and supports export and deletion.
+
 ## [v1.66.14] - 2026-12-07
 
 ### Changed

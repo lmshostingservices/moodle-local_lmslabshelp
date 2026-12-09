@@ -15,14 +15,14 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * local_moodlesupport file.
+ * local_lmslabshelp file.
  *
- * @package    local_moodlesupport
+ * @package    local_lmslabshelp
  * @copyright  2026 LMS-Labs
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_moodlesupport\external;
+namespace local_lmslabshelp\external;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -32,7 +32,7 @@ require_once($CFG->libdir . '/filelib.php');
 /**
  * Ai search.
  *
- * @package    local_moodlesupport
+ * @package    local_lmslabshelp
  */
 class ai_search extends \external_api {
     /**
@@ -78,7 +78,7 @@ class ai_search extends \external_api {
         // Validate context and check capability.
         $context = \context_system::instance();
         self::validate_context($context);
-        require_capability('local/moodlesupport:view', $context);
+        require_capability('local/lmslabshelp:view', $context);
 
         $params = self::validate_parameters(self::execute_parameters(), ['query' => $query, 'language' => $language]);
         $query = trim($params['query']);
@@ -126,10 +126,10 @@ class ai_search extends \external_api {
 
         // Priority 2: Plugin settings as fallback.
         if (empty($siteid)) {
-            $siteid = get_config('local_moodlesupport', 'siteid');
+            $siteid = get_config('local_lmslabshelp', 'siteid');
         }
         if (empty($apikey)) {
-            $apikey = get_config('local_moodlesupport', 'apikey');
+            $apikey = get_config('local_lmslabshelp', 'apikey');
         }
         $searchcredits = 1;
 
@@ -238,10 +238,10 @@ class ai_search extends \external_api {
             $log = new \stdClass();
             $log->userid = $USER->id;
             $log->taskkey = 'ai_search';
-            $log->moodlepath = '/local/moodlesupport/';
+            $log->moodlepath = '/local/lmslabshelp/';
             $log->credits = $searchcredits;
             $log->timecreated = time();
-            $DB->insert_record('local_moodlesupport_credits', $log);
+            $DB->insert_record('local_lmslabshelp_credits', $log);
 
             return [
                 'success' => true,

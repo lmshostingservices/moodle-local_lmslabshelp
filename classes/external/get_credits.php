@@ -17,12 +17,12 @@
 /**
  * External function to get credit balance.
  *
- * @package    local_moodlesupport
- * @copyright  2025 Essay Grader AI
+ * @package    local_lmslabshelp
+ * @copyright  2025 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_moodlesupport\external;
+namespace local_lmslabshelp\external;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -34,7 +34,7 @@ use external_value;
 use external_single_structure;
 
 /**
- * External function to retrieve credit balance from Essay Grader AI.
+ * External function to retrieve credit balance from LMS Labs.
  */
 class get_credits extends external_api {
     /**
@@ -56,7 +56,7 @@ class get_credits extends external_api {
 
         $context = \context_system::instance();
         self::validate_context($context);
-        require_capability('local/moodlesupport:view', $context);
+        require_capability('local/lmslabshelp:view', $context);
 
         // SESSION LOCK: Release before external credit-check API call.
         \core\session\manager::write_close();
@@ -79,10 +79,10 @@ class get_credits extends external_api {
 
         // Priority 2: Plugin settings as fallback.
         if (empty($siteid)) {
-            $siteid = trim(get_config('local_moodlesupport', 'siteid') ?? '');
+            $siteid = trim(get_config('local_lmslabshelp', 'siteid') ?? '');
         }
         if (empty($apikey)) {
-            $apikey = trim(get_config('local_moodlesupport', 'apikey') ?? '');
+            $apikey = trim(get_config('local_lmslabshelp', 'apikey') ?? '');
         }
 
         // Debug: Log what we have.

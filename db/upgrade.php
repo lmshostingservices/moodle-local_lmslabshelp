@@ -15,21 +15,19 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Upgrade steps for local_moodlesupport.
+ * Upgrade steps for local_lmslabshelp.
  *
- * @package    local_moodlesupport
+ * @package    local_lmslabshelp
  * @copyright  2026 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 /**
- * Xmldb local moodlesupport upgrade.
+ * Upgrade local_lmslabshelp.
  *
- * @param mixed $oldversion
+ * @param int $oldversion The version being upgraded from.
+ * @return bool
  */
-function xmldb_local_moodlesupport_upgrade($oldversion) {
-    if ($oldversion < 2026072300) {
-        upgrade_plugin_savepoint(true, 2026072300, 'local', 'moodlesupport');
-    }
+function xmldb_local_lmslabshelp_upgrade($oldversion) {
     return true;
 }

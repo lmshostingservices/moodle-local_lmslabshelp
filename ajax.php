@@ -15,11 +15,11 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * AI Moodle Support - AJAX Controller
+ * LMS Labs Help Assistant - AJAX Controller
  * Safely proxies to external services without AMD modules
  *
- * @package    local_moodlesupport
- * @copyright  2024 AI Grader
+ * @package    local_lmslabshelp
+ * @copyright  2024 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -32,7 +32,7 @@ require_login();
 require_sesskey();
 
 $context = context_system::instance();
-require_capability('local/moodlesupport:view', $context);
+require_capability('local/lmslabshelp:view', $context);
 
 $action = required_param('action', PARAM_ALPHA);
 
@@ -43,20 +43,20 @@ try {
         case 'search':
             $query = required_param('query', PARAM_TEXT);
             $language = optional_param('language', 'en', PARAM_ALPHANUMEXT);
-            require_once($CFG->dirroot . '/local/moodlesupport/classes/external/ai_search.php');
-            $result = \local_moodlesupport\external\ai_search::execute($query, $language);
+            require_once($CFG->dirroot . '/local/lmslabshelp/classes/external/ai_search.php');
+            $result = \local_lmslabshelp\external\ai_search::execute($query, $language);
             echo json_encode($result);
             break;
 
         case 'credits':
-            require_once($CFG->dirroot . '/local/moodlesupport/classes/external/get_credits.php');
-            $result = \local_moodlesupport\external\get_credits::execute();
+            require_once($CFG->dirroot . '/local/lmslabshelp/classes/external/get_credits.php');
+            $result = \local_lmslabshelp\external\get_credits::execute();
             echo json_encode($result);
             break;
 
         case 'plugins':
-            require_once($CFG->dirroot . '/local/moodlesupport/classes/external/get_plugin_info.php');
-            $result = \local_moodlesupport\external\get_plugin_info::execute();
+            require_once($CFG->dirroot . '/local/lmslabshelp/classes/external/get_plugin_info.php');
+            $result = \local_lmslabshelp\external\get_plugin_info::execute();
             echo json_encode($result);
             break;
 

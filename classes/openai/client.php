@@ -15,21 +15,21 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * API client for Essay Grader AI service.
+ * API client for LMS Labs AI service.
  *
- * @package    local_moodlesupport
- * @copyright  2025 Essay Grader AI
+ * @package    local_lmslabshelp
+ * @copyright  2025 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_moodlesupport\openai;
+namespace local_lmslabshelp\openai;
 
 defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->libdir . '/filelib.php');
 
 /**
- * Client class for communicating with Essay Grader AI API.
+ * Client class for communicating with LMS Labs API.
  */
 class client {
     /** @var string Site ID for authentication */
@@ -66,10 +66,10 @@ class client {
 
         // Priority 2: Plugin settings as fallback.
         if (empty($this->siteid)) {
-            $this->siteid = trim(get_config('local_moodlesupport', 'siteid') ?? '');
+            $this->siteid = trim(get_config('local_lmslabshelp', 'siteid') ?? '');
         }
         if (empty($this->apikey)) {
-            $this->apikey = trim(get_config('local_moodlesupport', 'apikey') ?? '');
+            $this->apikey = trim(get_config('local_lmslabshelp', 'apikey') ?? '');
         }
     }
 
@@ -83,17 +83,17 @@ class client {
     }
 
     /**
-     * Generate support content using Essay Grader AI service.
+     * Generate support content using LMS Labs AI service.
      *
      * @return array|null Generated content or null on failure.
      */
     public function generate_support_content(): ?array {
         if (!$this->is_configured()) {
-            debugging('AI Moodle Support: Plugin not configured (missing Site ID or API Key)', DEBUG_DEVELOPER);
+            debugging('LMS Labs Help Assistant: Plugin not configured (missing Site ID or API Key)', DEBUG_DEVELOPER);
             return null;
         }
 
-        $versioninfo = \local_moodlesupport\content_manager::get_moodle_version_info();
+        $versioninfo = \local_lmslabshelp\content_manager::get_moodle_version_info();
 
         $postdata = [
             'siteUrl' => $this->siteid,
@@ -118,13 +118,13 @@ class client {
         $error = $curl->error;
 
         if ($httpcode !== 200) {
-            debugging('AI Moodle Support API error (HTTP ' . $httpcode . '): ' . $response, DEBUG_DEVELOPER);
+            debugging('LMS Labs Help Assistant API error (HTTP ' . $httpcode . '): ' . $response, DEBUG_DEVELOPER);
             return null;
         }
 
         $result = json_decode($response, true);
         if (!$result || !isset($result['success']) || !$result['success']) {
-            debugging('AI Moodle Support API returned invalid response', DEBUG_DEVELOPER);
+            debugging('LMS Labs Help Assistant API returned invalid response', DEBUG_DEVELOPER);
             return null;
         }
 
@@ -141,7 +141,7 @@ class client {
             return [
                 'success' => false,
                 'credits' => 0,
-                'message' => get_string('not_configured', 'local_moodlesupport'),
+                'message' => get_string('not_configured', 'local_lmslabshelp'),
             ];
         }
 
@@ -187,7 +187,7 @@ class client {
         if (!$this->is_configured()) {
             return [
                 'success' => false,
-                'message' => get_string('not_configured', 'local_moodlesupport'),
+                'message' => get_string('not_configured', 'local_lmslabshelp'),
                 'credits_remaining' => 0,
             ];
         }
