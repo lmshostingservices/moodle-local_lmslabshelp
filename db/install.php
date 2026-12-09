@@ -85,8 +85,10 @@ function xmldb_local_lmslabshelp_install() {
     $caps = $DB->get_recordset_select('role_capabilities', $DB->sql_like('capability', '?'), ['local/moodlesupport:%']);
     foreach ($caps as $cap) {
         $cap->capability = 'local/lmslabshelp:' . substr($cap->capability, strlen('local/moodlesupport:'));
-        if (!$DB->record_exists('role_capabilities', ['contextid' => $cap->contextid, 'roleid' => $cap->roleid,
-                'capability' => $cap->capability])) {
+        if (
+            !$DB->record_exists('role_capabilities', ['contextid' => $cap->contextid, 'roleid' => $cap->roleid,
+                'capability' => $cap->capability])
+        ) {
             unset($cap->id);
             $DB->insert_record('role_capabilities', $cap);
         }
