@@ -25,21 +25,13 @@
 defined('MOODLE_INTERNAL') || die();
 
 $functions = [
-    'local_lmslabshelp_consume_credit' => [
-        'classname' => 'local_lmslabshelp\external\consume_credit',
-        'methodname' => 'execute',
-        'description' => 'Consume a credit when clicking a support task link',
-        'type' => 'write',
-        'ajax' => true,
-        'capabilities' => 'local/lmslabshelp:view',
-    ],
     'local_lmslabshelp_get_credits' => [
         'classname' => 'local_lmslabshelp\external\get_credits',
         'methodname' => 'execute',
-        'description' => 'Get current credit balance from EssayGraderAI',
+        'description' => 'Get the site credit balance from LMS Labs (managers only)',
         'type' => 'read',
         'ajax' => true,
-        'capabilities' => 'local/lmslabshelp:view',
+        'capabilities' => 'local/lmslabshelp:manage',
     ],
     'local_lmslabshelp_get_plugin_info' => [
         'classname' => 'local_lmslabshelp\external\get_plugin_info',
@@ -56,19 +48,5 @@ $functions = [
         'type' => 'write',
         'ajax' => true,
         'capabilities' => 'local/lmslabshelp:view',
-    ],
-];
-
-$services = [
-    'LMS Labs Help Assistant' => [
-        'functions' => [
-            'local_lmslabshelp_consume_credit',
-            'local_lmslabshelp_get_credits',
-            'local_lmslabshelp_get_plugin_info',
-            'local_lmslabshelp_ai_search',
-        ],
-        'restrictedusers' => 0,
-        'enabled' => 1,
-        'shortname' => 'lmslabshelp',
     ],
 ];

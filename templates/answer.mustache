@@ -1,0 +1,88 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+{{!
+    @template local_lmslabshelp/answer
+
+    One AI answer, split into an overview, numbered steps, links and tips.
+
+    Context variables required for this template:
+    * permissiondenied - The answer says the user may not do this.
+    * overview - Overview text as HTML (escaped, with site links added).
+    * steps - Steps, each with number, title (HTML) and details (list of HTML).
+    * action - Optional link to the site page for the task (url, label).
+    * docslink - Optional Moodle Docs link (url, version, topic).
+    * hasbuttons - Whether there is an action or docs link.
+    * tips - Tips as HTML.
+
+    Example context (json):
+    {
+        "permissiondenied": false,
+        "overview": "Cohorts are site-wide groups.",
+        "steps": [{"number": 1, "title": "Open the Cohorts page", "details": ["Go to Site administration"]}],
+        "action": {"url": "https://example.com/cohort/index.php", "label": "Go to Cohorts"},
+        "docslink": {"url": "https://docs.moodle.org/405/en/Cohorts", "version": "4.5", "topic": "Cohorts"},
+        "hasbuttons": true,
+        "tips": ["Name cohorts clearly."]
+    }
+}}
+{{#permissiondenied}}
+<div class="lms-permission-denied">
+    <div class="lms-permission-icon" aria-hidden="true">&#128683;</div>
+    <div class="lms-permission-text">
+        <strong>{{#str}}permission_required, local_lmslabshelp{{/str}}</strong>
+        <p>{{#str}}permission_denied_text, local_lmslabshelp{{/str}}</p>
+    </div>
+</div>
+{{/permissiondenied}}
+{{^permissiondenied}}
+{{#overview}}
+<div class="lms-overview-section">
+    <div class="lms-overview-title">{{#str}}quick_overview, local_lmslabshelp{{/str}}</div>
+    <p class="lms-overview-text">{{{overview}}}</p>
+</div>
+{{/overview}}
+<div class="lms-steps-list">
+    {{#steps}}
+    <div class="lms-step-card">
+        <div class="lms-step-header">
+            <span class="lms-step-badge">{{#str}}step_number, local_lmslabshelp, {{number}}{{/str}}</span>
+            <span class="lms-step-title">{{{title}}}</span>
+        </div>
+        {{#details.0}}
+        <ul class="lms-step-details">
+            {{#details}}<li>{{{.}}}</li>{{/details}}
+        </ul>
+        {{/details.0}}
+    </div>
+    {{/steps}}
+</div>
+{{#hasbuttons}}
+<div class="lms-cta-container">
+    {{#action}}
+    <a href="{{url}}" target="_blank" rel="noopener" class="lms-step-btn lms-primary-cta"><span class="lms-btn-icon" aria-hidden="true">&#8594;</span> {{label}}</a>
+    {{/action}}
+    {{#docslink}}
+    <a href="{{url}}" target="_blank" rel="noopener" class="lms-step-btn lms-docs-cta">{{#str}}moodle_docs_button, local_lmslabshelp{{/str}} - {{version}} - {{topic}}</a>
+    {{/docslink}}
+</div>
+{{/hasbuttons}}
+{{#tips.0}}
+<div class="lms-tips-section">
+    <div class="lms-tips-title">{{#str}}tips, local_lmslabshelp{{/str}}</div>
+    {{#tips}}<p class="lms-tips-text">{{{.}}}</p>{{/tips}}
+</div>
+{{/tips.0}}
+{{/permissiondenied}}

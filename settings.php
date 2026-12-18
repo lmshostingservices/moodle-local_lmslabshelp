@@ -15,15 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * local_lmslabshelp file.
+ * Settings for LMS Labs Help Assistant.
  *
  * @package    local_lmslabshelp
- * @copyright  2026 LMS-Labs
+ * @copyright  2026 LMS Labs
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-
-// LMS Labs Help Assistant - Settings
-// Site ID and API Key managed via AI Grader Central Config (local_aiconfig).
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -32,49 +29,49 @@ if ($hassiteconfig) {
     $ADMIN->add('localplugins', $settings);
 
     if ($ADMIN->fulltree) {
-        // Check if central config is available.
-        $centralconfigurl = new moodle_url('/admin/settings.php', ['section' => 'local_aiconfig']);
         $centralconfiginstalled = file_exists($CFG->dirroot . '/local/aiconfig/version.php');
 
+        $settings->add(new admin_setting_heading(
+            'local_lmslabshelp/apiheading',
+            get_string('apiheading', 'local_lmslabshelp'),
+            get_string('apiheading_desc', 'local_lmslabshelp')
+        ));
+
         if ($centralconfiginstalled) {
+            $centralconfigurl = new moodle_url('/admin/settings.php', ['section' => 'local_aiconfig']);
             $settings->add(new admin_setting_heading(
                 'local_lmslabshelp/centralconfig_notice',
                 '',
-                '<div style="padding: 12px; background: #ecfdf5; border: 1px solid #10b981; border-radius: 8px;' .
-                    ' margin-bottom: 16px;">' .
-                '<strong style="color: #047857;">AI Grader Central Config is installed.</strong><br>' .
-                'Site ID and API Key are managed centrally. ' .
-                '<a href="' . $centralconfigurl->out() . '">Configure Central Settings</a>' .
-                '</div>'
-            ));
-        } else {
-            $settings->add(new admin_setting_heading(
-                'local_lmslabshelp/centralconfig_notice',
-                '',
-                '<div style="padding: 12px; background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px;' .
-                    ' margin-bottom: 16px;">' .
-                '<strong style="color: #b45309;">Recommended: Install AI Grader Central Config</strong><br>' .
-                'Configure Site ID and API Key once for all AI Grader plugins.' .
-                '</div>'
+                html_writer::div(
+                    get_string('centralconfig_installed', 'local_lmslabshelp', $centralconfigurl->out()),
+                    'alert alert-success'
+                )
             ));
         }
+
+        $fallback = $centralconfiginstalled ? ' ' . get_string('centralconfig_fallback', 'local_lmslabshelp') : '';
 
         $settings->add(new admin_setting_configtext(
             'local_lmslabshelp/siteid',
             get_string('siteid', 'local_lmslabshelp'),
-            get_string('siteid_desc', 'local_lmslabshelp') . ($centralconfiginstalled ?
-                ' (Fallback - Central Config takes priority)' : ''),
+            get_string('siteid_desc', 'local_lmslabshelp') . $fallback,
             '',
             PARAM_TEXT
         ));
 
-        $settings->add(new admin_setting_configtext(
+        $settings->add(new admin_setting_configpasswordunmask(
             'local_lmslabshelp/apikey',
             get_string('apikey', 'local_lmslabshelp'),
-            get_string('apikey_desc', 'local_lmslabshelp') . ($centralconfiginstalled ?
-                ' (Fallback - Central Config takes priority)' : ''),
-            '',
-            PARAM_TEXT
+            get_string('apikey_desc', 'local_lmslabshelp') . $fallback,
+            ''
+        ));
+
+        $settings->add(new admin_setting_configtext(
+            'local_lmslabshelp/dailylimit',
+            get_string('dailylimit', 'local_lmslabshelp'),
+            get_string('dailylimit_desc', 'local_lmslabshelp'),
+            \local_lmslabshelp\local\access::DEFAULT_DAILY_LIMIT,
+            PARAM_INT
         ));
     }
 }

@@ -1,3 +1,19 @@
+## [v2.1.0] - 2026-12-18
+
+### Security
+- Only staff can use the help page by default. Asking a question spends the site's LMS Labs credits, and earlier versions let every signed-in user (students included) ask questions and see the balance. The view capability now goes to managers, course creators and teachers; upgrading removes it from the Student, Authenticated user and Guest roles. Give it back in Define roles if you want learners to use the page.
+- Only managers (local/lmslabshelp:manage) see the credit balance. The unused consume_credit web service is removed.
+- New setting *Questions per person per day* (default 20) limits how many questions each person can ask.
+- The answer instructions are now built on the server, and questions are limited to 500 characters, so the service only answers Moodle help questions.
+
+### Changed
+- The page no longer links to pricing or offers downloads of other plugins. It lists only the LMS Labs plugins installed on the site, with links to their documentation.
+- The page JavaScript is now an AMD module that calls Moodle web services (core/ajax) and renders answers with a Mustache template. The old ajax.php endpoint is removed.
+- All page text uses language strings, so it can be translated. Answer language names come from Moodle's language list.
+- Uses Moodle's curl class and the core_external classes, autoloads its classes, and no longer changes the session after closing it.
+- get_plugin_info now checks the context and capability.
+- Requires Moodle 4.4 or later (tested on 4.4, 4.5, 5.2 and 5.3).
+
 ## [v2.0.0] - 2026-12-09
 
 ### Changed

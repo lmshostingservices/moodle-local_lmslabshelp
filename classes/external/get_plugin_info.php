@@ -24,14 +24,12 @@
 
 namespace local_lmslabshelp\external;
 
-defined('MOODLE_INTERNAL') || die();
-
-require_once($CFG->libdir . '/externallib.php');
-
-use external_api;
-use external_function_parameters;
-use external_value;
-use external_single_structure;
+use core_external\external_api;
+use core_external\external_function_parameters;
+use core_external\external_single_structure;
+use core_external\external_value;
+use local_lmslabshelp\local\access;
+use local_lmslabshelp\plugin_detector;
 
 /**
  * Get plugin info.
@@ -58,19 +56,21 @@ class get_plugin_info extends external_api {
      */
     public static function execute(string $component): array {
         global $CFG;
+        require_once($CFG->libdir . '/filelib.php');
 
         $params = self::validate_parameters(self::execute_parameters(), [
             'component' => $component,
         ]);
+        $context = \context_system::instance();
+        self::validate_context($context);
+        access::require_use();
 
-        require_once($CFG->dirroot . '/local/lmslabshelp/classes/plugin_detector.php');
-
-        $plugin = \local_lmslabshelp\plugin_detector::get_plugin_info_for_ai($params['component']);
+        $plugin = plugin_detector::get_plugin_info_for_ai($params['component']);
 
         if (!$plugin) {
             return [
                 'success' => false,
-                'message' => 'Plugin not found',
+                'message' => get_string('plugin_not_found', 'local_lmslabshelp'),
                 'plugin_name' => '',
                 'plugin_type' => '',
                 'version' => '',
@@ -83,9 +83,6 @@ class get_plugin_info extends external_api {
         }
 
         $instructions = '';
-
-        // SESSION LOCK: Release before the external AI instructions HTTP call.
-        \core\session\manager::write_close();
 
         if ($plugin['is_essaygrader']) {
             $instructions = self::get_essaygrader_instructions($plugin);
@@ -102,7 +99,7 @@ class get_plugin_info extends external_api {
 
         return [
             'success' => true,
-            'message' => 'Plugin info retrieved',
+            'message' => '',
             'plugin_name' => $plugin['name'],
             'plugin_type' => $plugin['type_name'],
             'version' => $plugin['version'],
@@ -144,28 +141,26 @@ class get_plugin_info extends external_api {
     }
 
     /**
-     * Get essaygrader instructions.
+     * Getting-started steps for an LMS Labs plugin.
      *
-     * @param array $plugin
-     * @return string
+     * @param array $plugin Plugin details from plugin_detector.
+     * @return string HTML
      */
     private static function get_essaygrader_instructions(array $plugin): string {
-        $name = $plugin['name'];
-        $settingsurl = $plugin['settings_url'];
-        $docsurl = $plugin['docs_url'];
-
-        return "
-<div class='moodlesupport-plugin-instructions'>
-    <h4>Getting Started with {$name}</h4>
-    <ol>
-        <li>Visit the <a href='{$docsurl}' target='_blank'>official documentation</a> for complete setup instructions.</li>
-        <li>Configure plugin settings in <a href='{$settingsurl}'>Site Administration</a>.</li>
-        <li>Ensure your LMS Labs API key is configured in the plugin settings.</li>
-        <li>Check that you have sufficient credits at <a href='https://lms-labs.com/pricing' target='_blank'>lms-labs.com</a>.</li>
-    </ol>
-    <p><strong>Need help?</strong> Contact support at
-    <a href='mailto:support@lmshostingservices.com'>support@lmshostingservices.com</a></p>
-</div>";
+        $a = (object) [
+            'name' => s($plugin['name']),
+            'docsurl' => s($plugin['docs_url']),
+            'settingsurl' => s($plugin['settings_url']),
+        ];
+        return \html_writer::div(
+            \html_writer::tag('h4', get_string('plugininfo_heading', 'local_lmslabshelp', $a->name)) .
+            \html_writer::alist([
+                get_string('plugininfo_docs', 'local_lmslabshelp', $a),
+                get_string('plugininfo_settings', 'local_lmslabshelp', $a),
+                get_string('plugininfo_apikey', 'local_lmslabshelp'),
+            ], null, 'ol'),
+            'moodlesupport-plugin-instructions'
+        );
     }
 
     /**
@@ -197,7 +192,7 @@ class get_plugin_info extends external_api {
         if ($httpcode === 200 && $response) {
             $result = json_decode($response, true);
             if (isset($result['instructions'])) {
-                return $result['instructions'];
+                return format_text((string) $result['instructions'], FORMAT_HTML, ['context' => \context_system::instance()]);
             }
         }
 
@@ -205,27 +200,27 @@ class get_plugin_info extends external_api {
     }
 
     /**
-     * Get fallback instructions.
+     * General notes for any other plugin.
      *
-     * @param array $plugin
-     * @return string
+     * @param array $plugin Plugin details from plugin_detector.
+     * @return string HTML
      */
     private static function get_fallback_instructions(array $plugin): string {
-        $name = $plugin['name'];
-        $type = $plugin['type_name'];
-        $settingsurl = $plugin['settings_url'];
-
-        return "
-<div class='moodlesupport-plugin-instructions'>
-    <h4>About {$name}</h4>
-    <p><strong>Type:</strong> {$type}</p>
-    <p><strong>Version:</strong> {$plugin['version']}</p>
-    <p>This is a third-party plugin. For documentation and support:</p>
-    <ul>
-        <li>Check the <a href='{$settingsurl}'>plugin settings page</a></li>
-        <li>Visit <a href='https://moodle.org/plugins/' target='_blank'>Moodle Plugins Directory</a></li>
-        <li>Search for '{$name}' in your Moodle admin search</li>
-    </ul>
-</div>";
+        $a = (object) [
+            'name' => s($plugin['name']),
+            'type' => s($plugin['type_name']),
+            'version' => s($plugin['version']),
+            'settingsurl' => s($plugin['settings_url']),
+        ];
+        return \html_writer::div(
+            \html_writer::tag('h4', get_string('plugininfo_about', 'local_lmslabshelp', $a->name)) .
+            \html_writer::tag('p', get_string('plugininfo_type', 'local_lmslabshelp', $a->type)) .
+            \html_writer::tag('p', get_string('plugininfo_version', 'local_lmslabshelp', $a->version)) .
+            \html_writer::alist([
+                get_string('plugininfo_settings', 'local_lmslabshelp', $a),
+                get_string('plugininfo_directory', 'local_lmslabshelp'),
+            ]),
+            'moodlesupport-plugin-instructions'
+        );
     }
 }

@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_lmslabshelp';
-$plugin->version   = 2026120900;
-$plugin->requires = 2022041900; // Moodle 4.0+.
+$plugin->version   = 2026121800;
+$plugin->requires = 2024042200; // Moodle 4.4+.
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release   = '2.0.0'; // Renamed from local_moodlesupport.
-$plugin->supported = [400, 503]; // Moodle 4.0 to 5.3.
+$plugin->release   = '2.1.0';
+$plugin->supported = [404, 503]; // Moodle 4.4 to 5.3.
