@@ -255,13 +255,8 @@ class capability_helper {
      * @return string
      */
     public static function get_role_display_name(string $roletype): string {
-        $names = [
-            'admin' => 'Site Administrator',
-            'manager' => 'Manager',
-            'teacher' => 'Teacher',
-            'student' => 'Student',
-            'guest' => 'Guest',
-        ];
-        return $names[$roletype] ?? 'User';
+        $known = ['admin', 'manager', 'teacher', 'student', 'guest'];
+        $key = in_array($roletype, $known, true) ? $roletype : 'user';
+        return get_string('role_' . $key, 'local_lmslabshelp');
     }
 }

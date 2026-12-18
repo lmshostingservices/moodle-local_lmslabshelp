@@ -1031,3 +1031,19 @@
         grid-template-columns: 1fr;
     }
 }
+
+.local-lmslabshelp summary.lms-card-header {
+    list-style: none;
+}
+
+.local-lmslabshelp summary.lms-card-header::-webkit-details-marker {
+    display: none;
+}
+
+.local-lmslabshelp .lms-card[open] .lms-card-content {
+    display: block;
+}
+
+.local-lmslabshelp .lms-card[open] .lms-card-toggle {
+    transform: rotate(180deg);
+}

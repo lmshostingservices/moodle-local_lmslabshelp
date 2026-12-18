@@ -95,6 +95,9 @@ function xmldb_local_lmslabshelp_install() {
     }
     $caps->close();
 
+    // The old plugin gave the view capability to every signed-in user; keep it for staff only.
+    \local_lmslabshelp\local\access::remove_learner_access();
+
     $transaction->allow_commit();
 
     return true;

@@ -29,5 +29,11 @@
  * @return bool
  */
 function xmldb_local_lmslabshelp_upgrade($oldversion) {
+    if ($oldversion < 2026121800) {
+        // Learners and every signed-in user had the view capability, so they could spend the site's credits.
+        \local_lmslabshelp\local\access::remove_learner_access();
+        upgrade_plugin_savepoint(true, 2026121800, 'local', 'lmslabshelp');
+    }
+
     return true;
 }

@@ -59,7 +59,6 @@ class provider implements
         ], 'privacy:metadata:credits');
         $collection->add_external_location_link('lmslabs', [
             'userid' => 'privacy:metadata:lmslabs:userid',
-            'username' => 'privacy:metadata:lmslabs:username',
             'role' => 'privacy:metadata:lmslabs:role',
             'query' => 'privacy:metadata:lmslabs:query',
         ], 'privacy:metadata:lmslabs');

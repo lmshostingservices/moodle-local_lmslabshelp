@@ -63,6 +63,21 @@ class content_manager {
     }
 
     /**
+     * Moodle Docs address for this site's Moodle version, e.g. https://docs.moodle.org/405/en/.
+     *
+     * @return string
+     */
+    public static function get_docs_base_url(): string {
+        global $CFG;
+
+        $docsversion = '405';
+        if (preg_match('/^(\d+)\.(\d+)/', (string) ($CFG->release ?? ''), $matches)) {
+            $docsversion = $matches[1] . '0' . $matches[2];
+        }
+        return 'https://docs.moodle.org/' . $docsversion . '/en/';
+    }
+
+    /**
      * Get docs version code.
      *
      * @param float $majornum
